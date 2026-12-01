@@ -236,6 +236,376 @@
       padding-bottom: 16px;
     }
 
+    /* ── 2D / 3D 보기 전환 ─────────────────────── */
+    .view-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--bg);
+    }
+    .vt-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 4px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+    }
+    .vt-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+    }
+
+    /* ── 3D 뷰 ──────────────────────────────────── */
+    #view-3d {
+      position: relative;
+      height: 560px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      background: radial-gradient(circle at 50% 34%, #1b2b4d 0%, #0c1424 46%, #05080f 100%);
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: grab;
+      box-shadow: inset 0 0 80px rgba(2, 6, 23, 0.85);
+    }
+    #view-3d.grabbing { cursor: grabbing; }
+    body.mode-3d { overflow: hidden; }
+    #bg-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+    #view-3d::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -16%;
+      width: 150%;
+      height: 62%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.22), transparent 62%);
+      pointer-events: none;
+    }
+    .scene-3d {
+      position: absolute;
+      inset: 0;
+      perspective: 1500px;
+      perspective-origin: 50% 46%;
+      pointer-events: none;
+    }
+    .world-3d {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .card3d {
+      position: absolute;
+      transform-style: preserve-3d;
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform;
+      outline: none;
+      animation: cardIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+    @keyframes cardIn { from { opacity: 0; } to { opacity: 1; } }
+    .c3d-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.5);
+    }
+    .c3d-front::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--k);
+    }
+    .card3d[data-kind="events"] { --k: #3b82f6; --kb: rgba(59, 130, 246, 0.16); }
+    .card3d[data-kind="routines"] { --k: #8b5cf6; --kb: rgba(139, 92, 246, 0.18); }
+    .card3d[data-kind="todos"] { --k: #f59e0b; --kb: rgba(245, 158, 11, 0.18); }
+    .c3d-back {
+      transform: rotateY(180deg);
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.16);
+      background: linear-gradient(155deg, var(--k), #0b1220 92%);
+    }
+    .c3d-back-emoji { font-size: 2em; line-height: 1; }
+    .c3d-back-label { font-size: 0.72em; font-weight: 800; letter-spacing: 0.06em; opacity: 0.9; }
+    .c3d-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .c3d-kind {
+      font-size: 0.68em;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--k);
+      background: var(--kb);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .c3d-dday { font-size: 0.7em; font-weight: 800; color: var(--k); white-space: nowrap; }
+    .c3d-title {
+      font-size: 1em;
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .c3d-meta {
+      font-size: 0.76em;
+      color: var(--muted);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .c3d-alert {
+      margin-top: auto;
+      font-size: 0.72em;
+      font-weight: 700;
+      color: var(--k);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card3d.active .c3d-front {
+      border-color: var(--k);
+      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.6), 0 0 0 1px var(--k), 0 0 30px -6px var(--k);
+    }
+    .c3d-check {
+      position: absolute;
+      right: 9px;
+      bottom: 9px;
+      width: 1.9em;
+      height: 1.9em;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid var(--k);
+      background: transparent;
+      color: var(--k);
+      font-size: 0.76em;
+      font-weight: 900;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .card3d.done .c3d-check { background: var(--k); color: #fff; border-color: var(--k); }
+    .card3d.done .c3d-title { text-decoration: line-through; opacity: 0.55; }
+    .card3d.done .c3d-meta { opacity: 0.55; }
+
+    .hud-3d {
+      position: absolute;
+      inset: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .chips-3d {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      pointer-events: auto;
+      scrollbar-width: none;
+    }
+    .chips-3d::-webkit-scrollbar { display: none; }
+    .chip-3d {
+      flex: 0 0 auto;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.6);
+      color: #cbd5e1;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip-3d.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    .hud-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .c3d-count {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 52%;
+    }
+    .c3d-tools { display: flex; gap: 6px; pointer-events: auto; }
+    .c3d-tool {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.62);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .c3d-tool:active { background: #3b82f6; border-color: #3b82f6; }
+    .c3d-hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 54px;
+      padding: 0 12px;
+      text-align: center;
+      font-size: 0.66rem;
+      color: rgba(203, 213, 225, 0.6);
+      pointer-events: none;
+    }
+
+    /* ── 3D 카드 상세 시트 ─────────────────────── */
+    #sheet-3d {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.58);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .sheet-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 14px 18px 26px;
+      border-radius: 22px 22px 0 0;
+      border-top: 3px solid var(--k, #3b82f6);
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 -20px 60px rgba(2, 6, 23, 0.5);
+      animation: sheetUp 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @media (min-width: 760px) {
+      #sheet-3d { align-items: center; }
+      .sheet-card { border-radius: 20px; }
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(26px); opacity: 0.4; }
+      to { transform: none; opacity: 1; }
+    }
+    .sheet-grip { width: 40px; height: 4px; border-radius: 999px; background: var(--border); margin: 0 auto 12px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .sheet-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--k, #3b82f6);
+      background: var(--kb, rgba(59, 130, 246, 0.16));
+    }
+    .sheet-close {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+    .sheet-title { font-size: 1.06rem; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+    .sheet-title.done { text-decoration: line-through; opacity: 0.6; }
+    .sheet-desc { font-size: 0.86rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+    .sheet-rows { margin-top: 12px; }
+    .sheet-row {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+    .sheet-row:last-child { border-bottom: none; }
+    .sheet-row span { color: var(--muted); font-weight: 700; flex: 0 0 auto; }
+    .sheet-row b { font-weight: 700; text-align: right; word-break: break-word; }
+    .sheet-toggle {
+      margin-top: 16px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--k, #3b82f6);
+      background: transparent;
+      color: var(--k, #3b82f6);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sheet-toggle.on { background: var(--k, #3b82f6); color: #fff; }
+    @media (max-width: 430px) {
+      #view-3d { border-radius: 16px; }
+      .c3d-hint { font-size: 0.6rem; bottom: 50px; }
+      .c3d-tool { width: 32px; height: 32px; }
+      .c3d-count { font-size: 0.68rem; padding: 4px 9px; }
+      .chip-3d { font-size: 0.7rem; padding: 4px 9px; }
+    }
+
     /* ── 잠금 화면 ───────────────────────────── */
     #lock-screen {
       position: fixed;
@@ -338,11 +708,16 @@
         <p id="today-text"></p>
       </div>
       <div class="controls">
+        <div class="view-toggle" id="view-toggle" role="group" aria-label="보기 모드">
+          <button class="vt-btn active" data-view="2d" type="button">2D</button>
+          <button class="vt-btn" data-view="3d" type="button">3D</button>
+        </div>
         <button class="btn" id="theme-btn" type="button">🌙 다크모드</button>
         <button class="btn" id="lock-btn" type="button">🔒 잠금</button>
       </div>
     </header>
 
+    <div id="view-2d">
     <section class="summary-grid" id="summary-grid"></section>
 
     <div class="tabs" id="tabs"></div>
@@ -382,6 +757,39 @@
     </div>
 
     <footer id="app-footer"></footer>
+    </div>
+
+    <section id="view-3d" class="hidden" aria-label="3D 대시보드">
+      <canvas id="bg-3d"></canvas>
+      <div class="scene-3d">
+        <div class="world-3d" id="world-3d"></div>
+      </div>
+      <div class="hud-3d">
+        <div class="chips-3d" id="chips-3d"></div>
+        <div class="hud-bottom">
+          <span class="c3d-count" id="c3d-count">—</span>
+          <div class="c3d-tools" id="c3d-tools">
+            <button class="c3d-tool" data-act="prev" type="button" aria-label="이전 카드">◀</button>
+            <button class="c3d-tool" data-act="next" type="button" aria-label="다음 카드">▶</button>
+            <button class="c3d-tool" data-act="zoom-out" type="button" aria-label="축소">−</button>
+            <button class="c3d-tool" data-act="zoom-in" type="button" aria-label="확대">＋</button>
+            <button class="c3d-tool" data-act="reset" type="button" aria-label="시점 초기화">⟲</button>
+          </div>
+        </div>
+        <p class="c3d-hint">드래그로 회전 · 두 손가락(Shift+드래그)으로 이동 · 휠·핀치로 확대 · 카드 탭하여 상세</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="sheet-3d" class="hidden" role="dialog" aria-modal="true" aria-label="3D 카드 상세">
+    <div class="sheet-card" id="sheet-card">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <span class="sheet-badge" id="sheet-badge"></span>
+        <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="sheet-body"></div>
+    </div>
   </div>
 
   <script>
@@ -389,9 +797,9 @@ const PAYLOAD = {
   "v": 1,
   "kdf": "PBKDF2-SHA256",
   "iter": 300000,
-  "salt": "z4cpZJ+dmLuZYYlYUpTHuA==",
-  "iv": "GRfeJp50bWFkeLjH",
-  "ct": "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"
+  "salt": "9+y9wQ1d/XKage4DRSAh+g==",
+  "iv": "KERWgmVvzT563Zrs",
+  "ct": "mZKi6Y8YsqUnT0BkN8uH+s7sOr+1Elj1sfr7tskIUvmqDXr/hwnqwjDkzkyy5c0V/rSDFVO6s+A7xrcSJ/fWiRcE6n27svQNTZS9PeVRhe1IJW7r3/oEUklmpeQOBf+vyqpNzXDk/HHsFWYpeovETqF2RKkNw8VrepC56TuhM2J+H+xAigJ2YdKreOaPYA0m++EyYkvmcSvVnl0gAipeWn0GIBXpvCQ/zAN1L68zK3dHwfnCiDrfAg8qkgfDWWVA4FmJj9rnY0R8+bLsHY8raGBRwcG8POR+zQSxrSdRO8Nr1S72BK09rjBjERYXTaw7jzPZ5m+pvBGWSdNKAIs+dSJszxWCY3fqyxRmzLtHrUU4XIN1qCfvpndAKnvMYRJOcpjX/oJE2NwiQCHviLhfoLB+kMQMeuOzWOkodxrJLume17djm+HyPU24zXxZLUEzQutZHxuAZVlQrAAyJyRgOmz8oyUILrk4miFn7XmvDaR/J/7u1emfD3bwQeWcokbSs7IeTJVWycXWZvKn/zFXCvMduDaTQYbGwYvjZOLUuQVXIAbTkgb3lXVj46aKmAYJvpLbwFrvJjogEtLMkct/DPAI0VLdLmWGa6Xy7D6F4d3EDrrfQNcdeD8NqS5shlje7yne8InEhRtpFWOdWPHKCAALQayfGh7JGlYmmBMaBg3kqqGese+fwdZ1gVZyWF3bMlz6R5JEwUvXzf99VLnbYRIdUU8kakrkr/NazYMSpziaybl94rKvAuziQaTzJFlDIbDXiOlmbkV6qkA32GBXWGBiNjZ7SAOny8P2poIm+IBProlahkm89oelT71a+7mGccBST2rXFOlCUUkWJX0hBfqJ+OzCanWTgj7RlYT1zYtEHmyYsotMf2vliYOfHMKiuXuW0ai4jXUSC4HYlroBaC0L+5S++CLscX7I4PfUAVxcgg3KJtoafR6RyuyDeZHtR2EOuuGp+yOJIVbcwBUNaPecEeY3skz/JoeWv1HfiKnhIkWT6n6TyAWDZ4PlbH79QtTNmPcZ9gcFz6YH7C4OmdZ+tOaSo1fw51BMcV3bHyVdJB4mC7c/0yfWrud4Ur4zJYr6YAA2SYcL+qmsoXAiyoAJsYocMzovIToMeDwA1A/1KjFUPOgLtaSMjwGIzcIow60mU0oeiZys5PtBDaa1iWRrPM3EdwZLgVKSgLKqBXGvWpcWkUPLPm0VydoBRMiPhE2ITzFKdfxMVgoOtpKzUtDntWT6nD0IpxmUm6DPVDXm/aAQEizzlH3L87XTkLEE7V/s9M3bg/0t2D/aynwSLjCj+D60uOXebrnUHcXsDl4H7rOt9rL/8uEv0m/XN0gH24ugUbEGIMhSNS37ggh1rIhDA1xcbWV8q3Fj5pl43tikaVzOacME429hnIQnjKbZNx8ajuMx/J/XhhRAf86gET63wDR4zc1pMibnKgg2skHJ4BdQXZHsOTWi4QIe5z8VpsgZg6W4FWZZqN9yfb3JCFvC9DUiO32fRMdiZm9Y9lKisZKLcx37KijWBVQtYpa6y1WxpvKB4FhTOt7cQ5KZyU1Fft5OoCAMV6zfAMvZqk8ahF/D8/GBGSK2u/WIYF+Tmon7w46LWGBq7o5073Wx64T+ArzJPeRrQboCenLi9MN6Kxss1m/irWPiBCj201LNmVvmZ9SpdoX35khv3XYR/6qMinylYD/tQUG14P9iXFoqt3StnF5dozRJ4KyBeRNdHo2HXlrobXBjlKGb56qFu9tnUjAUX0yPwVxQAtp6G+WiEON3RNurT++GZj4EOCXnWKBl8UNKt79UubKkhpzcpyjqNMiulVcUSBpzf9TvOkfOocli/Ij+Z9NNvPnDKX3qaqovqTeS6KpegnQaBnOJlg+8RuiLKjFjEOTuciI3N1Or0PwgsSu6Mjn+If7DS/pqmALQQUa4ukRQqD3pmqYpJSJke0Bd/WDSSGKr3nxox5n6iWY8ON17OGA0DE9+FJPh59q2u0PILKbEf70+s7xq8VTEPjpoe5bm09bG8W2vrXdpFmnUTzxbfncXMlrN0HsK6aRLciuG6ZPyVKgO8OeqQwc3wQ2Z/4VSeWrbFmQeRFYvwxjYsM5vaSwQEOYrGTjSCKdWcXKffaWtKi2We7l2GxJKE34FM0ekBWi6E34AoasByKYF35j+V7EZQqN4Pf9YCxwY43LuRgfj5UUqlyOJz+g6RyoSwzW4ZedvnhTrKKMqQmiblrM92rIda+XEjwPiNK6A0DHW/u18GAPVSndfIaxG6iGB4uGfwfznjMSWN7/t4Sw05lyo8kdIV75on9jSSDPxHlyF8F6Rz4ylRgT6AI2CEpkUHuld11+hSeaCPQ01H8IxitTVWCr+8rQOz8yMGt/NaBZb/owyXaCdrUru3ZdcLhBUy7IncLGH6l57gQFOKDowDvCKLmwRtM3b/spa/QwJZBBxmOxMi1R+8urHdtyOgJYddzHYN1EpnQpyxDr/yJZu50aWEMYxB+THguSWJpt6r11t2qtSztdMFv5AavCf0zc45eHZcuNficJcsT6dq24vfd8Zfb+w4ARNOJ5HV+hjbNAhfMroAYxck1DHE3AOPjGRcDY7AOHNlYfHhH8dnatLsHL8NKmLyBAOxPg/DXGixlErhMBolmRPzUflhIAcau08h01792EW+vA4JFiaMndt2pJkruFGd1SlenXRaL+bXaHtIZgkjmUGT+a3OktlgXu1/9KjhRWF166KFTK9uw/erCTkzHBqagojefteqQCdMxN64jDfK7HO9GRZlLFV5QqK7PcaydriPEmKiG+aEpeMmSlkvEYaKsXXqUGM9ONv5ep/cRVo4/Zff6/ENo0jwGA9tyM50gFMT5Fpnh9n2ywPEtTe4IxblJJg3HUaKgbsRUxIjATVi3bOhP8TR8dev6DNsO+d/YQz9U5qzaiiwOqFlYqtpV3ZpyE2WUrC6odaSikNH6qtqux6u2AghwZADtEC8AyYHeZxybeSg4RanpJxFT5X6sC950QTzwKTDmum1EU5FkqIUlu1TqWU+CGHvRJaX5r2a6GOuDvagN7qNjigepzOqD9N+Pm54cY39nbneW46AfXHhG5S51rq6IhBR8XzBNDjq6WxeROlx6rKwYJ2OHY5lYcdmsaZvPCVYMSf4rBwp5/Q5n61Fhc3Db5qNfLM16kAxfQhSZ0ScP4AUZJRFNqfxdSoji8OmJWldlQRwYuac9yZloYyiBLsqijWlGilZcQBVGmjlXp5SUwhhDPmwL1zx7ljCtvsR7L5geJd+UtRhaUaIxBL6TKRjOoUxWMSoeijEyL3YDzHxxTX05XjNiBq7O6CP4MajSOK7W1y+HcEqoieBP9w22gb63NPIHZX1otd87eV9xDieTo40OynraL1LKPOovm2qa9ieOhVQ7ztAzUq76BSW9AjwFqlZWeMpC1banx39oeraYfgL362BWHWj2RRSu6anT8GshkRM9vVkc00fbL6yrlTV07ijutBU/tjUeoAR3JjVpTt75ESQm7gMP/NCyDHeXklWJ5gjvxmYCmVf2G5C0l5LgbUjtAYLeGkl6ukDsZ+XAuzVmksbuFPaUWQDyzqyXqwugKCp/1PCvlxWZuh7isU4+9S2VlEyyloueWKFC8nym3vrOi4xUQNhsRX7bu32De/8l7+nxtUKhEF0lfAF3hW9scVCMHa2FvKd3o7/O0k4wJ8TH9OosFfYNcABVmGF2Wq+FDW6yN4yd4eSdUUEIrefjNJ5KpJncTMTFNqCnqN8lEp0UPuNhNx+0dnG0bg8ks51Xh5lVYdtJinZ8GkAGgUF5kUyoJXGqtun7TD2f1YKMJF9Rso2WF97To3X1JzIAHu7N3sbRZRTTuTrM8okETJaqB1EHQ0g+d3Vv88i30oxseTkaZgx9ype6vC5Ms0tffM+6pgwiz+bpFRNoUiVvViyD/UcyDeVwqZifx1c2bAnSxs6HEBh0PYiuIAvxEyOuhBClP9zhy0poogXwB7DckThpIXa/mv1k5j7Fv1Fd9LIkn+juAGe5lpJAFEeDBQPUpzoLI+Kz21RxwHS+43TdnKqde+Qogk/niHK2wMluwTYepYYL7qN3cZXXh2w+8Fi43NYCfvDqWgou3c5zPLWjRPpLNAMxzBDcSoYWn+oLyS1f+2hv+y5kXMNeLZfeBz+0HS/bYeFKOT0qC5LPyBBOGnJehz+K1/BojQ0t0DkAY8s4JS+GTrG3X7wOPWMLN5hFtxpjCEh4ft8uLTH8dXwLfdZKgP4q9jB/SAv3gQPo4iVOEMFLrdCPz5sn2v7bRD/zyIk1ngRNrks87fDawxx25HUJQ4nDCYISZEJfJwo202vT9y7ZucLPIy/rWE6jZdrz6mWsJokBUwza2Rt5Mhm7+UW2tSAlx7M/1Lk3bNUGdLIDzuy5hOZLE6fY7BBZXBhQF53VgRn2kW9NASXto40TZHpSZdLnWbl9a1xNutrKYG8m/iOgy7koTugDzu8+9AZNo5iNhYRmritdLFqrNC/8ApkCOH8xrSQkYPLfx/JP3W0c8LLzgO3ysRLXSlYkB2kKLyaOLofcgYhEQ9i5CvexyhTXV+YL1cARAGnxk6X4LDLOr2UiCVa5mKQvoViIwdg2jJRnkpkWaR+/YTVMxGpdPS6I2C+YpueekyLQdLam2x5EV251z6Y+JLYNAqgO+mKo6iLBaYdcokZ562g+e1huzfjUMiqQAewmONhWj296HeMk/G1HnTJ68Co0UxGQHPBlUyIHdD65s/ydW/WQ6nvlAQWyXKipmzKYSnR6Mcz7gvQSOYVL5iFMo1MGbbDhoic1nUL2Ftg8NfXUWvbRbWxKonR4WrQa3k+6zXZaP32eHVKQrP/yeL4pupIKvQVYBmoHQw+lIFMMP1Fy6NKWOJZ++X4dFWAcWXgBI+SkYNQLGUwOYI5fsrzj8iRrmyer3o5h4VvuAm0B3zdMUph4t28PH7VaKUan5rJfqxAZ1j4vjgquSxsSm3BAYIGukJIbYpD8T4supNo0W9MYDviITCQTgog3NMbiNkTgVHion3GYQG4ysd5SxJYh2vKJ0woh8NTmz/67GNtLiUX/p39mwTw6VjMdq1V2pdmNT0DaBHXY0zqWYww7wxknswFmD8KAOMh102Gl/V9RTkSLQ4CaKuPWWN0ZBpZEMkY0u2yvsocvpJ9MYnH+AOtrgDX07P+6TkZ1l39TikNIJl/WCLdCSEXowtAawOHbn+pCaRCGbhjBdgp7Wa7IDAUXf4YpaYcBCSIgXvOCntv1HR8/CaprLRA9K3w7oLsSXTCx2+tJQ8zs82Tt6riRF5fxWOGiYBrCKWAk2T+9pO0PdH/6rBlZJK35aF77PHzMJ/8gAi2Rd6UZBc4dbIMoMzZ6bnjoYW4/4z1HGZVaTUXJChgcwqn7up8l691FRdnB3+GmpMSExkao1hRYhTHZ60dgBWRGQr1NKZQwODLuxeZDVcqEkFSGuEAxFZ1sFsZhHu/gEtar/ej6xXgVD7gihbRAUo/wEHVQ=="
 };
 
   </script>
@@ -599,6 +1007,587 @@ const PAYLOAD = {
         if (savedTheme) applyTheme(savedTheme);
       } catch (e) {}
 
+      /* ══════════════ 2D / 3D 보기 전환 ══════════════ */
+      var VIEW_KEY = "jc_dashboard_view_v1";
+      var view2dEl = document.getElementById("view-2d");
+      var view3dEl = document.getElementById("view-3d");
+      var worldEl = document.getElementById("world-3d");
+      var canvasEl = document.getElementById("bg-3d");
+      var chipsEl = document.getElementById("chips-3d");
+      var countEl = document.getElementById("c3d-count");
+      var toolsEl = document.getElementById("c3d-tools");
+      var toggleEl = document.getElementById("view-toggle");
+      var sheetEl = document.getElementById("sheet-3d");
+      var sheetCardEl = document.getElementById("sheet-card");
+      var sheetBadgeEl = document.getElementById("sheet-badge");
+      var sheetBodyEl = document.getElementById("sheet-body");
+
+      var KIND_LABEL = { events: "일정", routines: "정기", todos: "할 일" };
+      var KIND_COLOR = { events: "#3b82f6", routines: "#8b5cf6", todos: "#f59e0b" };
+      var KIND_RGB = { events: "59, 130, 246", routines: "139, 92, 246", todos: "245, 158, 11" };
+      var KIND_EMOJI = { events: "📅", routines: "🔁", todos: "📝" };
+
+      var V3 = {
+        mode: "2d", filter: "all",
+        rotX: -8, rotY: 0, panX: 0, panY: 0, zoom: 1,
+        items: [], W: 200, H: 140, fs: 13, radius: 400,
+        auto: true, snapping: false, snapFrom: 0, snapTo: 0, snapStart: 0,
+        dragging: false, moved: 0, downCard: null, lastIdx: -1, sheetItem: null,
+        raf: 0, ctx: null, parts: [], dpr: 1, w: 0, h: 0
+      };
+      var ptrs = new Map();
+      var pinchStart = 0, pinchZoom = 1, pinchMid = null;
+
+      function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+      function savedViewMode() {
+        try { return localStorage.getItem(VIEW_KEY) === "3d" ? "3d" : "2d"; } catch (e) { return "2d"; }
+      }
+      function shortDate(s) {
+        var p = String(s || "").split("-");
+        return p.length === 3 ? p[1] + "/" + p[2] : String(s || "");
+      }
+      function weekdayOf(s) {
+        var p = String(s || "").split("-").map(Number);
+        if (p.length !== 3 || isNaN(p[0])) return "";
+        return ["일", "월", "화", "수", "목", "금", "토"][new Date(p[0], p[1] - 1, p[2]).getDay()] || "";
+      }
+      function stripEmoji(s) {
+        return String(s || "").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\u20E3\s]+/u, "");
+      }
+      function leadEmoji(s, fb) {
+        var m = String(s || "").match(/^[\p{Extended_Pictographic}\uFE0F\u200D]+/u);
+        return m ? m[0] : fb;
+      }
+
+      /* ── 모드 적용 ──────────────────────── */
+      function applyView(mode, immediate) {
+        if (!state.data) return;
+        V3.mode = mode === "3d" ? "3d" : "2d";
+        Array.prototype.forEach.call(toggleEl.querySelectorAll(".vt-btn"), function (b) {
+          b.classList.toggle("active", b.dataset.view === V3.mode);
+        });
+        if (V3.mode === "3d") {
+          document.body.classList.add("mode-3d");
+          view2dEl.classList.add("hidden");
+          view3dEl.classList.remove("hidden");
+          fitView3d();
+          buildChips3d();
+          build3d();
+          if (!immediate) { resetView3d(); }
+          initCanvas();
+          applyWorld();
+          startLoop3d();
+        } else {
+          document.body.classList.remove("mode-3d");
+          view3dEl.classList.add("hidden");
+          view2dEl.classList.remove("hidden");
+          stopLoop3d();
+          closeSheet3d();
+        }
+        try { localStorage.setItem(VIEW_KEY, V3.mode); } catch (e) {}
+      }
+
+      toggleEl.addEventListener("click", function (e) {
+        var b = e.target.closest(".vt-btn");
+        if (!b) return;
+        applyView(b.dataset.view, false);
+      });
+
+      function resetView3d() {
+        var s = 360 / Math.max(V3.items.length, 1);
+        V3.rotY = Math.round(V3.rotY / s) * s;
+        if (V3.items.length) V3.rotY = 0;
+        V3.rotX = -8;
+        V3.panX = 0;
+        V3.panY = 0;
+        V3.zoom = 1;
+        V3.auto = true;
+        applyWorld();
+      }
+
+      function fitView3d() {
+        if (V3.mode !== "3d") return;
+        var top = view3dEl.getBoundingClientRect().top;
+        var h = Math.max(360, Math.round(window.innerHeight - top - 16));
+        view3dEl.style.height = h + "px";
+      }
+
+      function applyWorld() {
+        worldEl.style.transform =
+          "translate3d(" + V3.panX.toFixed(1) + "px," + V3.panY.toFixed(1) + "px,0)" +
+          " scale(" + V3.zoom.toFixed(3) + ")" +
+          " rotateX(" + V3.rotX.toFixed(2) + "deg)" +
+          " rotateY(" + V3.rotY.toFixed(2) + "deg)";
+      }
+
+      /* ── 카테고리 칩 ────────────────────── */
+      function buildChips3d() {
+        var d = state.data || {};
+        var restTodo = state.todos.filter(function (t) { return !t.done; }).length;
+        var rows = [
+          { f: "all", label: "전체", n: (d.events || []).length + (d.routines || []).length + state.todos.length },
+          { f: "events", label: "📅 일정", n: (d.events || []).length },
+          { f: "routines", label: "🔁 정기", n: (d.routines || []).length },
+          { f: "todos", label: "📝 할 일", n: restTodo }
+        ];
+        chipsEl.innerHTML = rows.map(function (r) {
+          return '<button class="chip-3d' + (r.f === V3.filter ? " active" : "") + '" data-f="' + r.f + '" type="button">' +
+            r.label + " " + r.n + "</button>";
+        }).join("");
+      }
+      chipsEl.addEventListener("click", function (e) {
+        var b = e.target.closest(".chip-3d");
+        if (!b) return;
+        V3.filter = b.dataset.f;
+        buildChips3d();
+        build3d();
+        V3.rotY = 0;
+        V3.rotX = -8;
+        V3.panX = 0;
+        V3.panY = 0;
+        V3.zoom = 1;
+        V3.auto = true;
+        applyWorld();
+      });
+
+      /* ── 링 생성 ────────────────────────── */
+      function build3d() {
+        var d = state.data;
+        if (!d) return;
+        var list = [];
+        if (V3.filter === "all" || V3.filter === "events")
+          (d.events || []).forEach(function (ev, i) { list.push({ kind: "events", idx: i }); });
+        if (V3.filter === "all" || V3.filter === "routines")
+          (d.routines || []).forEach(function (r, i) { list.push({ kind: "routines", idx: i }); });
+        if (V3.filter === "all" || V3.filter === "todos")
+          state.todos.forEach(function (t, i) { list.push({ kind: "todos", idx: i }); });
+        V3.items = list;
+
+        var rect = view3dEl.getBoundingClientRect();
+        var vw = rect.width || window.innerWidth || 360;
+        V3.W = Math.round(clamp(vw * 0.52, 158, 300));
+        V3.H = Math.round(V3.W * 0.7);
+        V3.fs = clamp(V3.W * 0.066, 11.5, 14.6);
+        var n = Math.max(list.length, 1);
+        var minR = (V3.W / 2) / Math.sin(Math.PI / n) + 6;
+        V3.radius = Math.round(clamp(minR * 0.78, vw * 0.42, 700));
+
+        worldEl.innerHTML = "";
+        list.forEach(function (it, i) { worldEl.appendChild(makeCard3d(it, i, n)); });
+        V3.lastIdx = -1;
+        updateFront3d();
+      }
+
+      function makeCard3d(it, i, n) {
+        var step = 360 / n;
+        var el = document.createElement("div");
+        el.className = "card3d";
+        el.dataset.kind = it.kind;
+        el.dataset.i = String(i);
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        el.style.width = V3.W + "px";
+        el.style.height = V3.H + "px";
+        el.style.fontSize = V3.fs.toFixed(2) + "px";
+        el.style.left = (-V3.W / 2) + "px";
+        el.style.top = (-V3.H / 2) + "px";
+        el.style.animationDelay = Math.min(i * 30, 400) + "ms";
+        el.style.transform = "rotateY(" + (i * step).toFixed(3) + "deg) translateZ(" + V3.radius + "px)";
+        el.innerHTML = cardFaceHtml(it);
+        if (it.kind === "todos" && state.todos[it.idx] && state.todos[it.idx].done) el.classList.add("done");
+
+        var chk = el.querySelector(".c3d-check");
+        if (chk) {
+          chk.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+          chk.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var t = state.todos[it.idx];
+            if (!t) return;
+            setTodoDone(it.idx, !t.done);
+          });
+        }
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet3d(it); }
+        });
+        return el;
+      }
+
+      function cardFaceHtml(it) {
+        var d = state.data || {};
+        var k = it.kind;
+        var head = "", title = "", metas = "", extra = "";
+
+        if (k === "events") {
+          var ev = (d.events || [])[it.idx] || {};
+          head = '<span class="c3d-kind">' + esc(ev.tag || "일정") + '</span>' +
+                 '<span class="c3d-dday">' + getDday(ev.date) + '</span>';
+          title = esc(ev.title);
+          metas = '<div class="c3d-meta">🗓 ' + esc(shortDate(ev.date)) + ' (' + weekdayOf(ev.date) + ') · ' + esc(ev.time) + '</div>' +
+                  '<div class="c3d-meta">📍 ' + esc(ev.place) + '</div>' +
+                  '<div class="c3d-alert">🔔 ' + esc(ev.alert) + '</div>';
+        } else if (k === "routines") {
+          var r = (d.routines || [])[it.idx] || {};
+          head = '<span class="c3d-kind">정기</span>';
+          title = esc(r.title);
+          metas = '<div class="c3d-meta">🔁 ' + esc(r.cycle) + '</div>' +
+                  '<div class="c3d-meta">' + esc(r.desc) + '</div>';
+        } else {
+          var t = state.todos[it.idx] || {};
+          head = '<span class="c3d-kind">' + (t.done ? "완료" : "할 일") + '</span>';
+          title = esc(t.title);
+          metas = '<div class="c3d-meta">' + esc(t.desc || "") + '</div>';
+          extra = '<button class="c3d-check" type="button" aria-label="완료 체크">' + (t.done ? "✓" : "") + '</button>';
+        }
+
+        var emoji = leadEmoji(title, KIND_EMOJI[k]);
+        return '<div class="c3d-face c3d-front">' +
+            '<div class="c3d-top">' + head + '</div>' +
+            '<div class="c3d-title">' + title + '</div>' +
+            metas + extra +
+          '</div>' +
+          '<div class="c3d-face c3d-back">' +
+            '<div class="c3d-back-emoji">' + emoji + '</div>' +
+            '<div class="c3d-back-label">' + KIND_LABEL[k] + '</div>' +
+          '</div>';
+      }
+
+      /* ── 앞 카드 표시 ───────────────────── */
+      function stepDeg() { return 360 / Math.max(V3.items.length, 1); }
+
+      function updateFront3d() {
+        var n = V3.items.length;
+        if (!n) { countEl.textContent = "—"; return; }
+        var s = stepDeg();
+        var idx = ((-Math.round(V3.rotY / s)) % n + n) % n;
+        if (idx !== V3.lastIdx) {
+          V3.lastIdx = idx;
+          var kids = worldEl.children;
+          for (var i = 0; i < kids.length; i++) kids[i].classList.toggle("active", i === idx);
+          countEl.textContent = KIND_LABEL[V3.items[idx].kind] + " · " + (idx + 1) + "/" + n;
+        }
+      }
+
+      function snap3d() {
+        if (V3.items.length < 2) return;
+        var s = stepDeg();
+        var target = Math.round(V3.rotY / s) * s;
+        if (Math.abs(target - V3.rotY) < 0.05) return;
+        V3.snapFrom = V3.rotY;
+        V3.snapTo = target;
+        V3.snapStart = performance.now();
+        V3.snapping = true;
+      }
+
+      function go3d(dir) {
+        if (V3.items.length < 2) return;
+        var s = stepDeg();
+        V3.auto = false;
+        V3.snapFrom = V3.rotY;
+        V3.snapTo = (Math.round(V3.rotY / s) - dir) * s;
+        V3.snapStart = performance.now();
+        V3.snapping = true;
+      }
+
+      toolsEl.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-act]");
+        if (!b) return;
+        var a = b.dataset.act;
+        if (a === "prev") go3d(-1);
+        else if (a === "next") go3d(1);
+        else if (a === "zoom-in") { V3.zoom = clamp(V3.zoom * 1.16, 0.55, 2); applyWorld(); }
+        else if (a === "zoom-out") { V3.zoom = clamp(V3.zoom / 1.16, 0.55, 2); applyWorld(); }
+        else if (a === "reset") { V3.rotX = -8; V3.rotY = Math.round(V3.rotY / stepDeg()) * stepDeg(); V3.panX = 0; V3.panY = 0; V3.zoom = 1; applyWorld(); }
+      });
+
+      /* ── 드래그 · 핀치 · 휠 ─────────────── */
+      function pDist() {
+        var a = Array.from(ptrs.values());
+        if (a.length < 2) return 0;
+        return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      }
+      function pMid() {
+        var a = Array.from(ptrs.values());
+        if (a.length < 2) return null;
+        return { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 };
+      }
+
+      view3dEl.addEventListener("pointerdown", function (e) {
+        if (e.target.closest && e.target.closest(".c3d-check")) { V3.downCard = null; return; }
+        try { view3dEl.setPointerCapture(e.pointerId); } catch (err) {}
+        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        V3.dragging = true;
+        V3.auto = false;
+        V3.moved = 0;
+        V3.downCard = e.target.closest ? e.target.closest(".card3d") : null;
+        view3dEl.classList.add("grabbing");
+        if (ptrs.size === 2) { pinchStart = pDist(); pinchZoom = V3.zoom; pinchMid = pMid(); }
+      });
+
+      view3dEl.addEventListener("pointermove", function (e) {
+        if (!ptrs.has(e.pointerId)) return;
+        var prev = ptrs.get(e.pointerId);
+        var dx = e.clientX - prev.x;
+        var dy = e.clientY - prev.y;
+        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (ptrs.size >= 2) {
+          var dd = pDist();
+          if (pinchStart > 0 && dd > 0) V3.zoom = clamp(pinchZoom * dd / pinchStart, 0.55, 2);
+          var m = pMid();
+          if (m && pinchMid) { V3.panX += m.x - pinchMid.x; V3.panY += m.y - pinchMid.y; }
+          pinchMid = m;
+          V3.moved = 999;
+          applyWorld();
+          return;
+        }
+
+        V3.moved += Math.abs(dx) + Math.abs(dy);
+        if (e.shiftKey) {
+          V3.panX += dx;
+          V3.panY += dy;
+        } else {
+          V3.rotY += dx * 0.32;
+          V3.rotX = clamp(V3.rotX - dy * 0.28, -180, 180);
+        }
+        applyWorld();
+        updateFront3d();
+      });
+
+      function endPointer(e) {
+        if (!ptrs.has(e.pointerId)) return;
+        ptrs.delete(e.pointerId);
+        if (ptrs.size < 2) { pinchStart = 0; pinchMid = null; }
+        if (ptrs.size === 0) {
+          V3.dragging = false;
+          view3dEl.classList.remove("grabbing");
+          if (V3.moved < 10 && V3.downCard) openSheet3d(V3.items[Number(V3.downCard.dataset.i)]);
+          V3.downCard = null;
+          snap3d();
+        }
+      }
+      view3dEl.addEventListener("pointerup", endPointer);
+      view3dEl.addEventListener("pointercancel", endPointer);
+
+      view3dEl.addEventListener("wheel", function (e) {
+        e.preventDefault();
+        V3.zoom = clamp(V3.zoom * (1 - e.deltaY * 0.0013), 0.55, 2);
+        applyWorld();
+      }, { passive: false });
+
+      /* ── 상세 시트 ──────────────────────── */
+      function sheetRow(label, val) {
+        return '<div class="sheet-row"><span>' + esc(label) + '</span><b>' + esc(val) + '</b></div>';
+      }
+
+      function openSheet3d(it) {
+        if (!it) return;
+        V3.sheetItem = it;
+        fillSheet3d();
+        sheetEl.classList.remove("hidden");
+      }
+
+      function fillSheet3d() {
+        var it = V3.sheetItem;
+        if (!it) return;
+        var d = state.data || {};
+        var k = it.kind;
+        sheetCardEl.style.setProperty("--k", KIND_COLOR[k]);
+        sheetCardEl.style.setProperty("--kb", "rgba(" + KIND_RGB[k] + ",0.16)");
+        var body = "";
+
+        if (k === "events") {
+          var ev = (d.events || [])[it.idx] || {};
+          sheetBadgeEl.textContent = "📅 " + (ev.tag || "일정");
+          body = '<h3 class="sheet-title">' + esc(ev.title) + '</h3>' +
+            '<div class="sheet-rows">' +
+              sheetRow("날짜", ev.date + " (" + weekdayOf(ev.date) + ")") +
+              sheetRow("시간", ev.time) +
+              sheetRow("장소", ev.place) +
+              sheetRow("D-day", getDday(ev.date)) +
+              sheetRow("알림", ev.alert) +
+            '</div>';
+        } else if (k === "routines") {
+          var r = (d.routines || [])[it.idx] || {};
+          sheetBadgeEl.textContent = "🔁 정기 · 자동";
+          body = '<h3 class="sheet-title">' + esc(r.title) + '</h3>' +
+            '<div class="sheet-rows">' +
+              sheetRow("주기", r.cycle) +
+              sheetRow("내용", r.desc) +
+            '</div>';
+        } else {
+          var t = state.todos[it.idx] || {};
+          sheetBadgeEl.textContent = "📝 할 일";
+          body = '<h3 class="sheet-title' + (t.done ? " done" : "") + '">' + esc(t.title) + '</h3>' +
+            (t.desc ? '<p class="sheet-desc">' + esc(t.desc) + '</p>' : "") +
+            '<button class="sheet-toggle' + (t.done ? " on" : "") + '" type="button">' +
+              (t.done ? "✓ 완료됨 · 되돌리기" : "완료로 표시") + '</button>';
+        }
+        sheetBodyEl.innerHTML = body;
+
+        var tg = sheetBodyEl.querySelector(".sheet-toggle");
+        if (tg) {
+          tg.addEventListener("click", function () {
+            var cur = state.todos[it.idx];
+            if (cur) setTodoDone(it.idx, !cur.done);
+          });
+        }
+      }
+
+      function closeSheet3d() {
+        sheetEl.classList.add("hidden");
+        V3.sheetItem = null;
+      }
+      document.getElementById("sheet-close").addEventListener("click", closeSheet3d);
+      sheetEl.addEventListener("click", function (e) { if (e.target === sheetEl) closeSheet3d(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !sheetEl.classList.contains("hidden")) closeSheet3d();
+      });
+
+      function setTodoDone(i, done) {
+        if (!state.todos[i]) return;
+        state.todos[i].done = done;
+        saveTodos();
+        renderTodos();
+        Array.prototype.forEach.call(worldEl.children, function (el, j) {
+          var it = V3.items[j];
+          if (!it || it.kind !== "todos" || it.idx !== i) return;
+          el.classList.toggle("done", done);
+          var chk = el.querySelector(".c3d-check");
+          if (chk) chk.textContent = done ? "✓" : "";
+          var kindEl = el.querySelector(".c3d-kind");
+          if (kindEl) kindEl.textContent = done ? "완료" : "할 일";
+        });
+        buildChips3d();
+        if (!sheetEl.classList.contains("hidden")) fillSheet3d();
+      }
+
+      /* ── 3D 배경 캔버스 ─────────────────── */
+      function initCanvas() {
+        var c = canvasEl;
+        V3.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        V3.w = view3dEl.clientWidth;
+        V3.h = view3dEl.clientHeight;
+        c.width = Math.max(1, Math.round(V3.w * V3.dpr));
+        c.height = Math.max(1, Math.round(V3.h * V3.dpr));
+        V3.ctx = c.getContext("2d");
+        if (V3.ctx) V3.ctx.setTransform(V3.dpr, 0, 0, V3.dpr, 0, 0);
+        var count = V3.w < 520 ? 44 : 78;
+        V3.parts = [];
+        for (var i = 0; i < count; i++) V3.parts.push(makePart(true));
+      }
+
+      function makePart(any) {
+        var hues = ["96,165,250", "167,139,250", "244,114,182", "226,232,240"];
+        return {
+          x: (Math.random() - 0.5) * 1900,
+          y: (Math.random() - 0.5) * 1300,
+          z: any ? 40 + Math.random() * 1400 : 1450,
+          r: 0.8 + Math.random() * 2.4,
+          sp: 22 + Math.random() * 58,
+          hue: hues[Math.floor(Math.random() * hues.length)]
+        };
+      }
+
+      function drawBg(now) {
+        var ctx = V3.ctx;
+        if (!ctx) return;
+        var w = V3.w, h = V3.h;
+        ctx.clearRect(0, 0, w, h);
+        var cx = w / 2;
+        var focal = Math.max(w, h) * 1.15;
+        var offX = V3.rotY * 2.4;
+        var offY = V3.rotX * 1.2;
+        var floorY = h * 0.52;
+        var drift = (now * 0.03) % 140;
+
+        ctx.strokeStyle = "rgba(96,165,250,0.30)";
+        ctx.lineWidth = 1;
+        for (var i = -10; i <= 10; i++) {
+          var X = i * 230 - offX;
+          ctx.beginPath();
+          for (var z = 60; z <= 1900; z += 80) {
+            var f = focal / (focal + z);
+            var px = cx + X * f;
+            var py = floorY + 260 * f + offY * 0.6;
+            if (z === 60) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.globalAlpha = 0.55;
+          ctx.stroke();
+        }
+        for (var k = 0; k < 15; k++) {
+          var zz = 60 + ((k * 140 + drift) % 1820);
+          var f2 = focal / (focal + zz);
+          var py2 = floorY + 260 * f2 + offY * 0.6;
+          ctx.globalAlpha = Math.max(0, 0.55 * (1 - zz / 1900));
+          ctx.beginPath();
+          ctx.moveTo(cx - 2600 * f2, py2);
+          ctx.lineTo(cx + 2600 * f2, py2);
+          ctx.stroke();
+        }
+
+        var cy = h * 0.46;
+        for (var p = 0; p < V3.parts.length; p++) {
+          var pt = V3.parts[p];
+          pt.z -= pt.sp * 0.016;
+          if (pt.z < 30) {
+            pt.x = (Math.random() - 0.5) * 1900;
+            pt.y = (Math.random() - 0.5) * 1300;
+            pt.z = 1450;
+          }
+          var f3 = focal / (focal + pt.z);
+          var qx = cx + (pt.x - offX * 0.8) * f3;
+          var qy = cy + (pt.y - offY * 1.4) * f3;
+          if (qx < -30 || qx > w + 30 || qy < -30 || qy > h + 30) continue;
+          ctx.globalAlpha = Math.min(0.9, 0.1 + f3 * 0.8);
+          ctx.fillStyle = "rgba(" + pt.hue + ",1)";
+          ctx.beginPath();
+          ctx.arc(qx, qy, Math.max(0.4, pt.r * f3 * 1.7), 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* ── 루프 ───────────────────────────── */
+      function startLoop3d() {
+        if (V3.raf) return;
+        V3.raf = requestAnimationFrame(tick3d);
+      }
+      function stopLoop3d() {
+        if (V3.raf) cancelAnimationFrame(V3.raf);
+        V3.raf = 0;
+      }
+
+      function tick3d(now) {
+        if (V3.mode !== "3d") { V3.raf = 0; return; }
+        if (V3.snapping) {
+          var t = Math.min(1, (now - V3.snapStart) / 280);
+          var e = 1 - Math.pow(1 - t, 3);
+          V3.rotY = V3.snapFrom + (V3.snapTo - V3.snapFrom) * e;
+          applyWorld();
+          updateFront3d();
+          if (t >= 1) V3.snapping = false;
+        } else if (V3.auto && !V3.dragging) {
+          V3.rotY += 0.05;
+          applyWorld();
+          updateFront3d();
+        }
+        drawBg(now);
+        V3.raf = requestAnimationFrame(tick3d);
+      }
+
+      var rsTimer = 0;
+      window.addEventListener("resize", function () {
+        if (V3.mode !== "3d") return;
+        clearTimeout(rsTimer);
+        rsTimer = setTimeout(function () {
+          fitView3d();
+          build3d();
+          initCanvas();
+          applyWorld();
+        }, 180);
+      });
+
       /* ── 화면 전환 ───────────────────────────── */
       function showApp(d) {
         state.data = d;
@@ -616,9 +1605,12 @@ const PAYLOAD = {
         document.getElementById("app-footer").textContent = d.footer || "";
         document.getElementById("lock-screen").classList.add("hidden");
         document.getElementById("app").classList.remove("hidden");
+        applyView(savedViewMode(), true);
       }
 
       function showLock() {
+        stopLoop3d();
+        closeSheet3d();
         document.getElementById("app").classList.add("hidden");
         document.getElementById("lock-screen").classList.remove("hidden");
         document.getElementById("pw").value = "";
