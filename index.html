@@ -269,6 +269,131 @@
     }
     .supp-group.evening .supp-dot { background: var(--purple); }
 
+    /* ── 항목 보관(지난 일정으로) 버튼 ───────────── */
+    .item-del {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: opacity 0.15s, color 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .item-del:hover,
+    .item-del:focus-visible {
+      opacity: 1;
+      color: var(--rose);
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      outline: none;
+    }
+    .supp-item .item-del { margin-left: auto; margin-top: -5px; margin-right: -5px; }
+    .todo-main { flex: 1; min-width: 0; }
+    .todo-item .item-del { margin-top: -3px; margin-right: -4px; }
+
+    /* ── 지난 일정 보관함 ──────────────────────── */
+    .archive-toggle {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .archive-body { margin-top: 4px; }
+    #archive-list { display: flex; flex-direction: column; gap: 8px; }
+    .archive-empty {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 8px 2px 2px;
+      line-height: 1.5;
+    }
+    .archive-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+    .archive-main { flex: 1 1 170px; min-width: 0; }
+    .archive-title { font-size: 0.9rem; font-weight: 700; line-height: 1.4; }
+    .archive-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .archive-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+    .archive-act {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .archive-act.restore { color: var(--accent); border-color: var(--accent); }
+    .archive-act.purge { color: var(--rose); border-color: var(--rose); }
+
+    /* ── 실행 취소 토스트 ──────────────────────── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 16px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100% - 32px);
+      padding: 10px 10px 10px 14px;
+      border-radius: 12px;
+      background: #18202c;
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 150;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .toast span { flex: 1; min-width: 0; }
+    .toast button {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .hidden { display: none !important; }
     footer {
       text-align: center;
@@ -642,6 +767,20 @@
       cursor: pointer;
     }
     .sheet-toggle.on { background: var(--k, #3b82f6); color: #fff; }
+    .sheet-del {
+      margin-top: 10px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--rose);
+      background: transparent;
+      color: var(--rose);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sheet-note { font-size: 0.72rem; color: var(--muted); margin-top: 8px; text-align: center; }
     @media (max-width: 430px) {
       #view-3d { border-radius: 16px; }
       .c3d-hint { font-size: 0.6rem; bottom: 50px; }
@@ -808,6 +947,16 @@
       <div class="supp-grid" id="supplements-list"></div>
     </section>
 
+    <section class="panel" data-section="archive">
+      <div class="panel-head">
+        <h2>📦 지난 일정 <span class="badge b-amber" id="archive-count">0건</span></h2>
+        <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false">▸ 펼치기</button>
+      </div>
+      <div class="archive-body hidden" id="archive-body">
+        <div id="archive-list"></div>
+      </div>
+    </section>
+
     <footer id="app-footer"></footer>
     </div>
 
@@ -844,14 +993,19 @@
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-undo">되돌리기</button>
+  </div>
+
   <script>
 const PAYLOAD = {
   "v": 1,
   "kdf": "PBKDF2-SHA256",
   "iter": 300000,
-  "salt": "0XwgL83JLZYmgaHfcmEfMA==",
-  "iv": "8pPOvF98+ZWVSHwm",
-  "ct": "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"
+  "salt": "tlPAQF/p6aCg55P48viXxA==",
+  "iv": "5Q7j5oe/qfYl6YUb",
+  "ct": "ZXw1GTGAkgLQJ0kfynYZT7CvOw6k8rCUxUzQ9zqNz54A4Gj6EgvBVEUzVCH9tT1xO8e7dp1lEUaxAF5b/sB+rp3FBKEnPKkiTYgEDextiVKUgGHeWhU0UWLk8qqK8hsJ1rHej1ZaXAf8oW+wfLXSZp+xgEkkzZJ+SWipdIFgS8FxQtFnA12TLKbRvPMW7Rf1g4v52Je7dwdYXsXaAktsBPzpWZL7C//UBbCtW4NPCFC1Z3B/WxSagBSFZphhYRW8EDsXgifFw1fCn77IUw3K60O4ccujyqhDR6n4lXToCLRuyC0VC1zitDZwtJiciQrDRpgExJVG8c7xXaOQgfo1FnM1mH/r8p1AoaxaimoEnlAxn+YcxdAW+rq3uYe4fOWEo7xhe/LVHhScbInc6QqAkZMCAhmPxy8Mw+IKm3tc2wUqUvb2lJSnSY0pR/EQT3iQ3niZ5lRm4QBTXD9jPrepdbNYf4CTbuUpX9FHlyJWr0j+siTy9NRgW2LL86Oulhy2ED6BcLmLXDsnNa+p4wdlJr3Z8PW8MjxHx9fml+ZKLacxcn9GukmJ8pGLBZWCjW+B7beqAfeuCaaOU8VFtfppnbFdLxYHZ4PpbS9HnK/tMpbzMmXHmaxBhNZiUNpkLpAi7yYmEQ+TVSp6CPCmLwc/RZglsA8zQbiA6VeQjDzRt44cmFPMKZfq1obUPonu3v5x0sL3Hp0wexsBOUZzrRbm922ecqu1jUwHXybFqrWIyRMx6FyKk5JWr5j+lpIdIqe6F9Q/+P2vdoGzhW6saxSvn/p9Atd3uEmxTMF6OZF5JYIt7SbBkK/5LVneKHasPHHPKp2Pk/iwH0Qfkkc++kLyufPmnMMf1hIny0iNClFhRh874CjzeI7OMLVlvzFEf183RI4L14Fw/k488QK6yb7cwxuwwuc6vksyLL7FeNgbqdHqv3VX0JITDE/xfO25nbuaJevAVAQew56l0cvo1v9cRqCvAn4nmO16opytcHdxOvGMDZDmAuJab5XZcSFV4tAtiUZZeunrfr/smuCVs6iM0lsvSGMqrqE9QliH8Zv7hZBgLLcOQeHJEAqMqs/YHJuboy/9HKuq+jbIiehLI1VxEPFjrpQEvYhnRram6AEk791Hd2Dy3PWVBvL0GKntp3jxz1Cqqe2gfhboXwRN1YQQ+KHGdIM6y2W2cCCAhKT8XiEZWFPntcYw+ymYlkdPWWTNFAZAGdXH3GFJn92TYpJ/5wGKl2cOf55lkV13LGAVx5RfRBjiHIbINQDcvnQXvbIku1lI9SIUyfZmqJPuXu9HiUqT5agVk4o53DacsGn/zOj6Ze1JqZWQcvHhg/h2z4VLk+p8EI9VOE7KBDJrW3hTrjMaU3RBZU4/E1HFVUckQPqTW/gnISk1AIrVbROIyo1J3zuKaWhTfinp1U/pJcFVgXvj2c6PlnvFmwdfztvYFTbZjFC6UKV6u7aKbfEVVctPmrEH6rV17aEGz4upcIl0RY0hEAlYoV2Klp+2IKYscSszyljzthsJS+H5D6OqJKKn/oCEGawDcYMJr9vyT0TS/gMQMGbTRkgmFuafnedeeL+i5N95CsBV/i48rd6KzJfXYivx/d1RXbXBLadWp71lCgZWKc+YfMD4E/rwHTbgjSMBC8XMzBsGD5Cf+udrurR/ecRnx4Cr5mSPHK13ydc/Xvz2rQSsagIOqVGKM5wXZ0/EPzNrkwqlrcavYR+vjQSkZ5bNKVEnX8wdLRM+x7SW4RrPoNc9IGL46SDBxsOu+lkcUMyweM4j1gxpykAclpD0p8wAwA7lJeE191OQvpGRxB7loGuwZb1tB6TeNbxfeEGupMq++q43xsR3DuwJRcqECqmhL67tIES5OXh8pQ8lmL1gmUbt9JNuMVjaHbWR0PwwE4SYhRoWmMtYbHXKZYxCbGKH3A9WwdZMtyzIFrVK6VXGn0KKu/hvergd47a3Hk3eBFXScczQLbRTf/r+X7eE3XYQ851+yRtMzMvIxw6xtKEM9dG8Ekp6Fqadc9p/ZzLLYjAkjtsW7GNmCi9twoHaDjM5gSh/rQ/FyZcseTNm0JUyGR2sTMyn6M4VK/IAE2GwhsDfY3qO3eJwQtRHYgQGaYsy/0troq3QKi9NMLZAUtId9EHwVVlvLKubQjd9d7jMZJ4TQmFt8imMxhT15mKAq10qTpVNiIs/erdKzIbiFORL8x5zjzWf5Bt3BLwkN0TtENaYsNM8KgxKxBy7SWrkGSCPzGBNUvmrxGVIK089nNW23i1W6GFWJ7Vm1wF/sYPLZ3FaZ05gZQB5SJclwlsIZriqjmP3tKhixLzAMjXOMPx/t2qQnb1syHt5I+M5QlOOq0xu5zUHlrZZsQXMhNxj6vW+PrDW2Z3syG1vfWWL/R3qdK2THXEiEAtfnfqPkw+gZqcEz1V0Ynhye5/aMh6P6FKXLvRUB1SCtmDEa9mcZJebgJ4iQheHkP5ItKV6yd5IfyzYQ3ilXwK1KsDxR6kyfPOHORSWe8l8TNAErj2hqy8PEkNyrY9lCC3gd3yeMb/B/hyUFgC4k8AM2I2vzfLcWKUwG4uoq4cc7T8F0YiSwD6kzgZM3FyvhcBMP/Cva1QgFqnIZSPzhDc+0Btw2BN+ikZCf0IH857vd3vNXa1wW7ZRy/Yj6qECjHK8jYyZ17VXEF2tS65Dsu1rmUWFfVByNiLRVUiFgRnTsPr09Ec53fSYqJY/faIVit2AqjRT7G/xdK6pP+oEjAada1ynPD7VA63mwvq5l3Xw5tDGBc1ZmvfaTe0SW1yceYna7E0RECHh6nBySZWU87DC7ioerrxbUkWeWRKC6ZkhGwb178mFTlkudsFYq7JH58TuuRuqlADwVSWDvO1mPpYSR5Jw1fMktdS6PJtokVXPePI3iLcmO6ewtDvCiKDdx9vIV822RVrag/5i2L7CaH6sno0Ig74jPg5G4LloD4dHHgw5uef9wu7p5hL+Ea5stGuIifAnV+OKN767OdwaM6d6ZDJS4EARNWjOFqDJXcfODiRE4hKdkOl2a/wqLzycB7DsQFyfU8iVPqu/gIA7QE/+1wwTjpobsqT1bhzAgtRgX0YLRSC2WFH/F9QFgDNeeU2UVQYEjj/eTXqJLXe+O5v9GhrTqPJrx5ktztpQYLp+Q8RYUhiq9rzm/myMvipSjSgTPyMeZEpWsG1fU8sMegIbg36xBJVaaCvt3iR6e+fsZ1/uSKpMr66OZfCT6RflpxJUZ4xbsazTV28kB8kaYr89atrwCMA/qPSlTpnua6d+WOtMJ7qcB1byO2x2l1+sHWMMkGHMUxehPdiDgo7CZXnSLIuHlm9IIzHb1d3+LiN0qvut4QEAqgjzaXnIodRpK9OtNTkNyA4MAEOGPjmbaRM+Bai33qkYCOPAuB2NKGZVhiHDbNhsattmP0gvuvvTmyJm8rW9vtEorKLO/dWZhXsmWGxXKWa/Ak4VZJV94rHNWiMw6BIFK3TXoCtikh28A4CSmyXkNFJqzbDYRfgxtMPjwHFpS+7fCqn8gfYDKWMvvKm2NiZ9GBQt/6fl3Df/Sm9ipN8gjFMKiI781mVB9OmSogse9cXKR6ebctWrwa+APr1fD9ydAHYfVHUqOYN+VMCilB5NKRKoQ7Xc8AGzmsEkQcEkaiFSbtjqfHERg+OtfsIbIy8vY34RiUhyGWxJJ4+gSCNlYO0FEjHFZXfOvV88jhNQFsUa1jfcGmu1lsOSg1TUIgpDg0m0NXckaMOiowrs6sCQAvkE9VLQrAs04xloVnvwLO1dnHnMJt4UFLbL//fTHnv7wLpnUCUfCepo9JfqxCWekqJ8gOYqjLQxHlS4Sx2QuQTo/CktARRDRnWMcvfoX8iNfHRBwDsXc73EmlobUGlrdOESsxyteoCbBOS9GhjXn5jXlHKJk2U/JHkM3BiW85SGpT4rdj/YAqA1iMZG+vUxZMugyHHAMzZkivIQli+PxdheMtVPx0i618jiKvSoO7J4o8zatCvfbgZucyVjKWwk5Su9D4vnS7NhQqcfc+DJOnf4s7ciPqG8dl5m22jPfY6KQoSkBCn6lrZl5GV3XcwdQGNdsE+sj6XtZY50YfYimA3QNzq3Sy/YcuaroBkssLnAaUsQd03JnUvlBYxE6PBj77R8cpsWY23isDUIXOAyJ2fdGRXRYC+pGN/o+nSmEy1fGUVfC/2/E2YgEnTVqsGjcs1hK3lAiQdEtNNxsXlNs/4Qg0tBoGogr63/GwcIgIsxssqmZgd7pfWLJTKjEWbvMUOOK5b36soR650bcu+3XFYw7x0k5mWgVH9QiHcDW8mwZlYMy5SdXeLPwgEXf98heqFTd7Hk5vPDpzFGbeMHjLsrfPrAWHguffTEsTKxtVrj1Xlx4/BHayvDRfVADULzcn6ZZUp3L66XOcp132QZj59YG+mriBwUdXVzW3muhjCgJKzyMPjTtLTF66awOsxDh5YtdmLtwHzNKSN+JZGwpcei1HX1bWc9UkZVuQ9yVwpDkSGRcEX4qIAAsaptJcaN5VGWlJhQXqMgKq20Txaryi9dzT5PAERTtEYROaue1ngFyYNexoWxYtHIvkDHkvsppVunN1NSIl1iMWzq5AYwuOimqaXi79pBCl6UCrO/cRLTGjh4p2fyCvafQ5L/+MdWy10ER99uvkcTtt2JRKts0apY6Fo5D1PcM5XoagjaEGnO3FlWhY86WlHGJVPgff2S5nbXv3AhBdfnbrceCsOixfEmEgCq3OMWkMKYa0/JAfbmT6g8CzhYLlLsc8CihTWbkN4SiND75gtYE1/PW3L9xT+dg9tjlJvI629QX0tGJ4Z98OtpP9mJaBlsOSTEJAA+2f3/VNKPT8BYkVF2L7pCp434myhtcHynW3wODdB4aCLAm14OyjC+rs8BwKsN/V3tK0RH/6qkRTSNCh2O2dMm62+m3A+UCm+lmoR8R553sCFWWZIA4fVHy+Vr6iujQSgkiHR9DMUZ5kdcGVuc+XnUD/OnCaTX3IioqiE8QK2XSlr8SFfRRCZ371Hk4M4vZVIGRrEF6+AncDcyOhsS/3HwXRnB4NseGETZfVo2zUdFwim1VW8DrjHgZtegh2vCNnoAHzZ+sIOt/mKC2CPrBxsZ3VBxZrrpOHcm+J+fOljy7qVITGgCtTamyYErbpNcHnmBd6I2824rctiVuPzJb0YN8ltAW9s87Ylwpk1pPAIdFjWQunLtMIYEuCo8jrl0KoT4ZDSpGoDdKCmS3uuHmTS4TTrwBvFsVdQKHiMjPxUSSLUtuJkF7qMWVGhbYStaoZiZz4kzLtbDpoJDUqvdz8h4CbMVeS8jScJKdX+vW5QDU46V3mIEktCbtSU+iRUVn5d66wBrr2RG0jsAOsekhTS++CpOTbtMJcgmPzfowZukuyAPI8urI2WGXbBXBZmzTJgjwifSIhMomRWLUp+Zy3wf7a8/T14VA21OBx2zuq5yI6/zfmHUA5iuyeTE1dBRTHZEBCpwUqmqw45Gq4kEBidrhlbgzzp1bdqCTERvMFLEDp2AxJhDxfSKXZhEjO00x4NnarfdxDuoT+DCQQaTjVPDPDB4VuFyrrBORfexlHXYAPBkVEKQCuomEeLlyD39cKa1Nh+Cfr2RtS+JjY79wwY5S5O/PcucCeXkN/8jAwPiwXZFcbVHk1J72rapckv3h4GC5ApdC4NXn9waG+CI9yILDQv5F5HOjxoUhJ5TTTynI6tf/qo6yKnv7l2yWc3hEVe5jxln2GbFoUBNmiS3hJrOBpgZZM+F6eufh3uw68hhMtSq7AMSPgmUsaWVYbnMWpBSLl4JUlioZoEc8/77rVmPL3sZqpqVbPD9wY+TLQIMTSXKpipEe0tvCVYOb/wIjR1cytb0L/ISeqfNmMUhVnqmz0hGvgO0QYFACGyFm4tYlYaIDO0IHY970QJgVsEf1qaqew4cY4a6BqIGkJPfzAiXEmnJW9e+TVynu+xeym5ZkiuElu8MAigT5JXAyI0hT+KUpwQ/9LCs6tgPEpYxnyez58H/ENQQKELjZBjBO4tp/9cFaqY7pbjy4sZTls1GZujWUKCarFIzLsM4PoI+bCqMJFKOx+xb4I9HJ/HMGDc9UsLeGVRICo9zmFkIkf2Z4Ri0R1q+3BT52n02zBYmQW0BTgRx1jEpm8m4wBEQDbr6JzaTB+n7y1S8Ge10ofzzPKJ2TtwaWGcAXp9RUYg4p+cB+BNRLQ8/9xgL5l9zG+3qiKrm0j2k94yMnaz7qE+yF1mAPvDybfkWALT4aMa1qFT33DkPNIcabubBi/iAHmCESa8VFZfbzuR8JL8unQhocJeV5s0rT1zDmsvCu8iLnAUQIARtE17hIFMYDRZUufseNXlh8EdVE/q+9jrdc8mGzzAPD7lOdOD+x5u6bIVyUba2lR5DDjrcs1FItiHb6kQMsRUJWgvz9KpY2MG9pQwHMASwjdheUqAVX1ho84n7ksl423y1G0ZYDHtxwZYMUB2oB81faUumCwj1lG+rb2b/iD7iN5uKeZAEOgDkcted2hZDxxLEfolTY7iUQBRcxEEA6HiGj3ez1mP9CeH11vZT+cHJ9OhhLOpGy9FtCi6W8N1v8yNmnQZCZ39NIYFZlzKd4nloY42WgZXlkLi5b5vKsuJ0Lr8XJ+QjTOJJg/taEGHNdRJqBublFpLJA9jT8Yhhkrt3pmXPoy9b2QqnM9rH5mMIvXSpAGIOIRk9ZDagZrpJrVAuxvAD6jSbcTdDJd9r1KfFeWYKz1DneZz+V9VqQhw3MoxVGut5MdbQqI5+CgliWGmd0nktjagd6SxjpPnqfxQrq0iDKcaFZCDHBZE7LY/rnlfj/szV/HEw7lrrqCBbH2EZRmGkKLbUKK7vag4Kk8jH0PBCZ+kZ6sGU+XBxZK1rOXMp+95tJNtISKUXpO3+zgvbFsGdKPihawBQVFHcXhqGgPg1oXuUNGyzrVLTTwpBm0/34Pi4po8TQD5oIR/LovD2HB9aoJwjm6nIMgtJPWAXmCPNKVPUulT//PdsU20CpPwj29eYrPfR6EoE6YhMWke8J2Yd0HrSp0eayjvpMIkneuF9MPs17bAKkASOeqAgdTkiHmmj7GTqccP2MGg+/SiEWlj9pNOm1ot3TStW/WWq9pO8fTAZrt0KRR2QSPIFnpPVJHC9QXBM4nM/uozmcI0XludRmJLRgRkkV+N8yK6dQxqFUhnOSAD43pjolxX2VA6S4ixge68r1/tbwqCwauXannND8SkiTgEtunZGRL1ScMq9E8HAMGpbm8KtWfCmdn4IRuJjQrk+oC4vAEqTu6aFYVNwYKCRyxLIhTXASN/SKEaY+EGfG/KaXqFcpennJJgKUOv7hcC9cxJXzFxDKoY7GZkbOssmRXWvFAz3TP71c4gymVzzVeVmsWIn3qXswtzfr6CuKe+t6pCeSZ0yXQ3BC3Zlljz8tJZlGu2nRaGZnDCQapMqjXtVB+BXS1+9SwQd6A=="
 };
 
   </script>
@@ -886,6 +1040,184 @@ const PAYLOAD = {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
         });
+      }
+
+      /* ── 지난 일정 보관함 저장 규칙 ───────────────
+         item_state_<type>_<id> = "archived" | "purged"
+         item_meta_<type>_<id>  = { title, sub, kind, at }
+         type = event | recurring | todo | sup   (항목별 개별 키)
+         기존 할 일 체크·추가 저장값(jc_dashboard_todos_v1)은 읽기만 하고 건드리지 않는다. */
+      var STATE_PREFIX = "item_state_";
+      var META_PREFIX = "item_meta_";
+      var STATE_TYPES = ["event", "recurring", "todo", "sup"];
+      var ARCH_KIND = { event: "일정", recurring: "정기 알림", todo: "할 일", sup: "영양제" };
+      var ARCH_CLASS = { event: "b-blue", recurring: "b-purple", todo: "b-amber", sup: "b-green" };
+
+      var REG = {};
+      var archiveOpen = false;
+      var currentFilter = "all";
+      var toastTimer = 0;
+
+      function hashKey(str) {
+        var h = 5381;
+        for (var i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0;
+        return h.toString(36);
+      }
+
+      function itemKey(type, item) {
+        if (type === "event") {
+          if (item && item.id) return String(item.id);
+          return "h" + hashKey("e|" + ((item && item.date) || "") + "|" + ((item && item.title) || ""));
+        }
+        if (type === "recurring") {
+          if (item && item.id) return String(item.id);
+          return "h" + hashKey("r|" + ((item && item.title) || ""));
+        }
+        if (type === "todo") {
+          if (item && item.id) return String(item.id);
+          return "h" + hashKey("t|" + ((item && item.title) || ""));
+        }
+        var name = typeof item === "string" ? item : ((item && item.name) || "");
+        return "h" + hashKey("s|" + name);
+      }
+
+      function itemState(type, id) {
+        try { return localStorage.getItem(STATE_PREFIX + type + "_" + id) || ""; } catch (e) { return ""; }
+      }
+
+      function isGone(type, id) { return itemState(type, id) !== ""; }
+
+      function readMeta(type, id) {
+        try {
+          var raw = localStorage.getItem(META_PREFIX + type + "_" + id);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function setItemState(type, id, st, meta) {
+        try {
+          if (st) localStorage.setItem(STATE_PREFIX + type + "_" + id, st);
+          else localStorage.removeItem(STATE_PREFIX + type + "_" + id);
+        } catch (e) {}
+        try {
+          if (meta) localStorage.setItem(META_PREFIX + type + "_" + id, JSON.stringify(meta));
+          else localStorage.removeItem(META_PREFIX + type + "_" + id);
+        } catch (e) {}
+      }
+
+      function metaFor(type, item, groupLabel) {
+        if (type === "event") {
+          return { title: item.title || "", sub: [item.date, item.time, item.place].filter(Boolean).join(" · ") };
+        }
+        if (type === "recurring") {
+          return { title: item.title || "", sub: item.cycle || item.desc || "" };
+        }
+        if (type === "todo") {
+          return { title: item.title || "", sub: item.desc || "" };
+        }
+        return { title: typeof item === "string" ? item : (item.name || ""), sub: groupLabel || "" };
+      }
+
+      function register(type, id, meta) { REG[type + "|" + id] = { type: type, id: id, meta: meta }; }
+
+      function fmtAt(iso) {
+        if (!iso) return "";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        var hh = String(d.getHours());
+        var mm = String(d.getMinutes());
+        if (hh.length < 2) hh = "0" + hh;
+        if (mm.length < 2) mm = "0" + mm;
+        return (d.getMonth() + 1) + "/" + d.getDate() + " " + hh + ":" + mm;
+      }
+
+      function showToast(msg, undo, label) {
+        var el = document.getElementById("toast");
+        var btn = document.getElementById("toast-undo");
+        if (!el || !btn) return;
+        document.getElementById("toast-text").textContent = msg;
+        if (typeof undo === "function") {
+          btn.classList.remove("hidden");
+          btn.textContent = label || "되돌리기";
+          btn.onclick = function () {
+            hideToast();
+            undo();
+          };
+        } else {
+          btn.classList.add("hidden");
+          btn.onclick = null;
+        }
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 6000);
+      }
+
+      function hideToast() {
+        var el = document.getElementById("toast");
+        if (el) el.classList.remove("show");
+      }
+
+      function archiveItem(type, id) {
+        if (!type || !id) return;
+        var reg = REG[type + "|" + id];
+        setItemState(type, id, "archived", {
+          title: reg ? reg.meta.title : "",
+          sub: reg ? reg.meta.sub : "",
+          kind: ARCH_KIND[type] || "",
+          at: new Date().toISOString()
+        });
+        archiveOpen = true;
+        closeSheet3d();
+        refreshAll();
+        showToast("📦 지난 일정으로 옮겼습니다", function () { restoreItem(type, id); });
+      }
+
+      function restoreItem(type, id) {
+        setItemState(type, id, "", null);
+        refreshAll();
+        showToast("↩ 원래 목록으로 되돌렸습니다", null);
+      }
+
+      function purgeItem(type, id) {
+        var meta = readMeta(type, id);
+        if (!meta) {
+          var reg = REG[type + "|" + id];
+          meta = reg
+            ? { title: reg.meta.title, sub: reg.meta.sub, kind: ARCH_KIND[type] || "", at: new Date().toISOString() }
+            : null;
+        }
+        setItemState(type, id, "purged", null);
+        refreshAll();
+        showToast("🗑 보관함에서도 지웠습니다", function () {
+          setItemState(type, id, "archived", meta);
+          refreshAll();
+        });
+      }
+
+      function archiveEntries() {
+        var out = [];
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf(STATE_PREFIX) !== 0) continue;
+            if (localStorage.getItem(k) !== "archived") continue;
+            var rest = k.slice(STATE_PREFIX.length);
+            var type = "";
+            var id = "";
+            for (var t = 0; t < STATE_TYPES.length; t++) {
+              if (rest.indexOf(STATE_TYPES[t] + "_") === 0) {
+                type = STATE_TYPES[t];
+                id = rest.slice(type.length + 1);
+                break;
+              }
+            }
+            if (!type || !id) continue;
+            var meta = readMeta(type, id) || {};
+            out.push({ type: type, id: id, meta: meta, at: String(meta.at || "") });
+          }
+        } catch (e) {}
+        out.sort(function (a, b) { return b.at.localeCompare(a.at); });
+        return out;
       }
 
       /* ── 암호 해제 ───────────────────────────── */
@@ -974,7 +1306,10 @@ const PAYLOAD = {
 
       function renderEvents(d) {
         var el = document.getElementById("events-list");
-        el.innerHTML = (d.events || []).map(function (ev) {
+        var evs = (d.events || []).filter(function (ev) { return !isGone("event", itemKey("event", ev)); });
+        el.innerHTML = evs.map(function (ev) {
+          var id = itemKey("event", ev);
+          register("event", id, metaFor("event", ev));
           return '<div class="event-item">' +
             '<div class="event-main">' +
               '<div class="event-title">' + esc(ev.title) + '</div>' +
@@ -984,36 +1319,50 @@ const PAYLOAD = {
             '<div class="event-side">' +
               '<span class="badge ' + esc(ev.tagClass || "b-blue") + '">' + esc(ev.tag) + '</span>' +
               '<span class="badge b-blue">' + getDday(ev.date) + '</span>' +
+              '<button class="item-del" type="button" data-arch-type="event" data-arch-id="' + esc(id) + '" title="지난 일정으로 옮기기" aria-label="지난 일정으로 옮기기">✕</button>' +
             '</div>' +
           '</div>';
         }).join("");
+        if (!evs.length) el.innerHTML = '<div class="archive-empty">표시할 일정이 없습니다. 📦 지난 일정에서 복원할 수 있습니다.</div>';
         var counter = document.getElementById("count-events");
-        if (counter) counter.textContent = (d.events || []).length + "건";
+        if (counter) counter.textContent = evs.length + "건";
       }
 
       function renderSupplements(d) {
         var s = d.supplements || {};
         var el = document.getElementById("supplements-list");
         if (!el) return;
+        var total = 0;
         el.innerHTML = (s.groups || []).map(function (g) {
+          var items = (g.items || []).filter(function (name) { return !isGone("sup", itemKey("sup", name)); });
+          total += items.length;
           return '<div class="supp-group' + (g.evening ? " evening" : "") + '">' +
             '<div class="supp-group-head">' +
               '<span class="supp-group-title">' + esc(g.label) + '</span>' +
-              '<span class="badge ' + esc(g.badgeClass || "b-green") + '">' + (g.items || []).length + '종</span>' +
+              '<span class="badge ' + esc(g.badgeClass || "b-green") + '">' + items.length + '종</span>' +
             '</div>' +
             '<div class="supp-list">' +
-              (g.items || []).map(function (name) {
-                return '<div class="supp-item"><span class="supp-dot"></span><span>' + esc(name) + '</span></div>';
+              items.map(function (name) {
+                var id = itemKey("sup", name);
+                register("sup", id, metaFor("sup", name, g.label));
+                return '<div class="supp-item"><span class="supp-dot"></span><span>' + esc(name) + '</span>' +
+                  '<button class="item-del" type="button" data-arch-type="sup" data-arch-id="' + esc(id) + '" title="지난 일정으로 옮기기" aria-label="지난 일정으로 옮기기">✕</button></div>';
               }).join("") +
             '</div>' +
           '</div>';
         }).join("");
+        if (!total) el.innerHTML = '<div class="archive-empty">표시할 영양제가 없습니다.</div>';
+        var badge = document.getElementById("supplements-badge");
+        if (badge) badge.textContent = total + "종 · 매일";
+        var card = document.getElementById("count-supps");
+        if (card) card.textContent = total + "종";
       }
 
       function suppFlat(d) {
         var out = [];
         ((d.supplements || {}).groups || []).forEach(function (g) {
           (g.items || []).forEach(function (name) {
+            if (isGone("sup", itemKey("sup", name))) return;
             out.push({ name: name, group: g.label || "", evening: !!g.evening });
           });
         });
@@ -1022,15 +1371,22 @@ const PAYLOAD = {
 
       function renderRoutines(d) {
         var el = document.getElementById("routines-list");
-        el.innerHTML = (d.routines || []).map(function (r) {
+        var rs = (d.routines || []).filter(function (r) { return !isGone("recurring", itemKey("recurring", r)); });
+        el.innerHTML = rs.map(function (r) {
+          var id = itemKey("recurring", r);
+          register("recurring", id, metaFor("recurring", r));
           return '<div class="event-item">' +
             '<div class="event-main">' +
               '<div class="event-title">' + esc(r.title) + '</div>' +
               '<div class="event-meta">' + esc(r.desc) + '</div>' +
             '</div>' +
-            '<span class="badge b-purple">' + esc(r.cycle) + '</span>' +
+            '<div class="event-side">' +
+              '<span class="badge b-purple">' + esc(r.cycle) + '</span>' +
+              '<button class="item-del" type="button" data-arch-type="recurring" data-arch-id="' + esc(id) + '" title="지난 일정으로 옮기기" aria-label="지난 일정으로 옮기기">✕</button>' +
+            '</div>' +
           '</div>';
         }).join("");
+        if (!rs.length) el.innerHTML = '<div class="archive-empty">표시할 정기 알림이 없습니다.</div>';
       }
 
       function loadTodos(d) {
@@ -1050,18 +1406,27 @@ const PAYLOAD = {
 
       function renderTodos() {
         var el = document.getElementById("todos-list");
-        var remaining = state.todos.filter(function (t) { return !t.done; }).length;
+        var rows = [];
+        state.todos.forEach(function (t, idx) {
+          if (!isGone("todo", itemKey("todo", t))) rows.push({ t: t, i: idx });
+        });
+        var remaining = rows.filter(function (r) { return !r.t.done; }).length;
         var counter = document.getElementById("count-todos");
         if (counter) counter.textContent = remaining + "건";
-        el.innerHTML = state.todos.map(function (t, idx) {
+        el.innerHTML = rows.map(function (r) {
+          var t = r.t;
+          var id = itemKey("todo", t);
+          register("todo", id, metaFor("todo", t));
           return '<label class="todo-item' + (t.done ? " done" : "") + '">' +
-            '<input type="checkbox" data-idx="' + idx + '"' + (t.done ? " checked" : "") + ' />' +
-            '<div>' +
+            '<input type="checkbox" data-idx="' + r.i + '"' + (t.done ? " checked" : "") + ' />' +
+            '<div class="todo-main">' +
               '<div class="todo-title">' + esc(t.title) + '</div>' +
               (t.desc ? '<div class="todo-desc">' + esc(t.desc) + '</div>' : "") +
             '</div>' +
+            '<button class="item-del" type="button" data-arch-type="todo" data-arch-id="' + esc(id) + '" title="지난 일정으로 옮기기" aria-label="지난 일정으로 옮기기">✕</button>' +
           '</label>';
         }).join("");
+        if (!rows.length) el.innerHTML = '<div class="archive-empty">표시할 할 일이 없습니다. 아래에서 추가하거나 📦 지난 일정에서 복원하세요.</div>';
         Array.prototype.forEach.call(el.querySelectorAll('input[type="checkbox"]'), function (cb) {
           cb.addEventListener("change", function (e) {
             var i = Number(e.target.dataset.idx);
@@ -1071,6 +1436,104 @@ const PAYLOAD = {
           });
         });
       }
+
+      /* ── 지난 일정 보관함 ─────────────────────── */
+      function renderArchive() {
+        var entries = archiveEntries();
+        var count = document.getElementById("archive-count");
+        var body = document.getElementById("archive-body");
+        var toggle = document.getElementById("archive-toggle");
+        var list = document.getElementById("archive-list");
+        if (count) count.textContent = entries.length + "건";
+        var open = archiveOpen || currentFilter === "archive";
+        if (body) body.classList.toggle("hidden", !open);
+        if (toggle) {
+          toggle.textContent = open ? "▾ 접기" : "▸ 펼치기";
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        if (!list) return;
+        if (!entries.length) {
+          list.innerHTML = '<div class="archive-empty">아직 보관된 항목이 없습니다. 항목의 ✕ 를 누르면 이곳으로 옮겨집니다.</div>';
+          return;
+        }
+        list.innerHTML = entries.map(function (en) {
+          var m = en.meta || {};
+          var at = fmtAt(m.at);
+          return '<div class="archive-item">' +
+            '<div class="archive-main">' +
+              '<div class="archive-title">' + esc(m.title || "(제목 없음)") + '</div>' +
+              '<div class="archive-meta">' +
+                '<span class="badge ' + esc(ARCH_CLASS[en.type] || "b-blue") + '">' + esc(m.kind || ARCH_KIND[en.type] || "") + '</span>' +
+                (at ? '<span>' + esc(at) + ' 보관</span>' : "") +
+                (m.sub ? '<span>' + esc(m.sub) + '</span>' : "") +
+              '</div>' +
+            '</div>' +
+            '<div class="archive-acts">' +
+              '<button class="archive-act restore" type="button" data-act="restore" data-type="' + esc(en.type) + '" data-id="' + esc(en.id) + '">↩ 복원</button>' +
+              '<button class="archive-act purge" type="button" data-act="purge" data-type="' + esc(en.type) + '" data-id="' + esc(en.id) + '">🗑 완전 삭제</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      function refreshAll() {
+        if (!state.data) return;
+        REG = {};
+        renderEvents(state.data);
+        renderRoutines(state.data);
+        renderSupplements(state.data);
+        renderTodos();
+        renderArchive();
+        if (V3.mode === "3d") {
+          buildChips3d();
+          build3d();
+          applyWorld();
+        }
+      }
+
+      function setFilter(filter) {
+        currentFilter = filter;
+        Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+          b.classList.toggle("active", b.dataset.filter === filter);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-section]"), function (sec) {
+          if (filter === "all" || sec.dataset.section === filter) sec.classList.remove("hidden");
+          else sec.classList.add("hidden");
+        });
+        if (filter === "archive") archiveOpen = true;
+        renderArchive();
+      }
+
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var del = t.closest ? t.closest(".item-del") : null;
+        if (del) {
+          e.preventDefault();
+          e.stopPropagation();
+          archiveItem(del.getAttribute("data-arch-type"), del.getAttribute("data-arch-id"));
+          return;
+        }
+        var act = t.closest ? t.closest(".archive-act") : null;
+        if (act) {
+          e.preventDefault();
+          e.stopPropagation();
+          var type = act.getAttribute("data-type");
+          var id = act.getAttribute("data-id");
+          if (act.getAttribute("data-act") === "restore") restoreItem(type, id);
+          else purgeItem(type, id);
+          return;
+        }
+        var tg = t.closest ? t.closest("#archive-toggle") : null;
+        if (tg) {
+          e.preventDefault();
+          archiveOpen = !archiveOpen;
+          if (!archiveOpen && currentFilter === "archive") {
+            setFilter("all");
+            return;
+          }
+          renderArchive();
+        }
+      }, true);
 
       /* ── 테마 ────────────────────────────────── */
       var themeBtn = document.getElementById("theme-btn");
@@ -1205,13 +1668,17 @@ const PAYLOAD = {
       /* ── 카테고리 칩 ────────────────────── */
       function buildChips3d() {
         var d = state.data || {};
-        var restTodo = state.todos.filter(function (t) { return !t.done; }).length;
+        var evN = (d.events || []).filter(function (ev) { return !isGone("event", itemKey("event", ev)); }).length;
+        var rtN = (d.routines || []).filter(function (r) { return !isGone("recurring", itemKey("recurring", r)); }).length;
+        var td = state.todos.filter(function (t) { return !isGone("todo", itemKey("todo", t)); });
+        var restTodo = td.filter(function (t) { return !t.done; }).length;
+        var spN = suppFlat(d).length;
         var rows = [
-          { f: "all", label: "전체", n: (d.events || []).length + (d.routines || []).length + state.todos.length + suppFlat(d).length },
-          { f: "events", label: "📅 일정", n: (d.events || []).length },
-          { f: "routines", label: "🔁 정기", n: (d.routines || []).length },
+          { f: "all", label: "전체", n: evN + rtN + td.length + spN },
+          { f: "events", label: "📅 일정", n: evN },
+          { f: "routines", label: "🔁 정기", n: rtN },
           { f: "todos", label: "📝 할 일", n: restTodo },
-          { f: "supplements", label: "💊 영양제", n: suppFlat(d).length }
+          { f: "supplements", label: "💊 영양제", n: spN }
         ];
         chipsEl.innerHTML = rows.map(function (r) {
           return '<button class="chip-3d' + (r.f === V3.filter ? " active" : "") + '" data-f="' + r.f + '" type="button">' +
@@ -1239,11 +1706,17 @@ const PAYLOAD = {
         if (!d) return;
         var list = [];
         if (V3.filter === "all" || V3.filter === "events")
-          (d.events || []).forEach(function (ev, i) { list.push({ kind: "events", idx: i }); });
+          (d.events || []).forEach(function (ev, i) {
+            if (!isGone("event", itemKey("event", ev))) list.push({ kind: "events", idx: i });
+          });
         if (V3.filter === "all" || V3.filter === "routines")
-          (d.routines || []).forEach(function (r, i) { list.push({ kind: "routines", idx: i }); });
+          (d.routines || []).forEach(function (r, i) {
+            if (!isGone("recurring", itemKey("recurring", r))) list.push({ kind: "routines", idx: i });
+          });
         if (V3.filter === "all" || V3.filter === "todos")
-          state.todos.forEach(function (t, i) { list.push({ kind: "todos", idx: i }); });
+          state.todos.forEach(function (t, i) {
+            if (!isGone("todo", itemKey("todo", t))) list.push({ kind: "todos", idx: i });
+          });
         if (V3.filter === "all" || V3.filter === "supplements")
           suppFlat(d).forEach(function (s, i) { list.push({ kind: "supplements", idx: i }); });
         V3.items = list;
@@ -1522,6 +1995,11 @@ const PAYLOAD = {
             '<button class="sheet-toggle' + (t.done ? " on" : "") + '" type="button">' +
               (t.done ? "✓ 완료됨 · 되돌리기" : "완료로 표시") + '</button>';
         }
+        var keyItem = k === "events" ? ev : k === "routines" ? r : k === "supplements" ? sp.name : t;
+        var delType = { events: "event", routines: "recurring", todos: "todo", supplements: "sup" }[k];
+        var delId = itemKey(delType, keyItem);
+        body += '<button class="sheet-del" type="button">📦 지난 일정으로 옮기기</button>' +
+                '<p class="sheet-note">보관함에서 언제든 복원할 수 있습니다.</p>';
         sheetBodyEl.innerHTML = body;
 
         var tg = sheetBodyEl.querySelector(".sheet-toggle");
@@ -1529,6 +2007,15 @@ const PAYLOAD = {
           tg.addEventListener("click", function () {
             var cur = state.todos[it.idx];
             if (cur) setTodoDone(it.idx, !cur.done);
+          });
+        }
+
+        var db = sheetBodyEl.querySelector(".sheet-del");
+        if (db) {
+          db.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            archiveItem(delType, delId);
           });
         }
       }
@@ -1703,6 +2190,8 @@ const PAYLOAD = {
         renderRoutines(d);
         renderSupplements(d);
         renderTodos();
+        renderArchive();
+        currentFilter = "all";
         document.getElementById("app-footer").textContent = d.footer || "";
         document.getElementById("lock-screen").classList.add("hidden");
         document.getElementById("app").classList.remove("hidden");
@@ -1772,15 +2261,7 @@ const PAYLOAD = {
       document.getElementById("tabs").addEventListener("click", function (e) {
         var btn2 = e.target.closest(".tab");
         if (!btn2) return;
-        Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
-          b.classList.remove("active");
-        });
-        btn2.classList.add("active");
-        var filter = btn2.dataset.filter;
-        Array.prototype.forEach.call(document.querySelectorAll("[data-section]"), function (sec) {
-          if (filter === "all" || sec.dataset.section === filter) sec.classList.remove("hidden");
-          else sec.classList.add("hidden");
-        });
+        setFilter(btn2.dataset.filter);
       });
 
       /* ── 자동 잠금 해제 ──────────────────────── */
