@@ -968,7 +968,7 @@
     .wt-root { min-width: 0; }
     .wt-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .wt-seg { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); min-width: 0; max-width: 100%; overflow-x: auto; }
-    .wt-seg button { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.76rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .wt-seg button { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.76rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
     .wt-seg button.active { background: var(--orange); color: #fff; }
     .wt-actions { display: flex; gap: 6px; margin-left: auto; }
     .wt-btn { border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
@@ -1034,7 +1034,7 @@
       .wt-b { font-size: 0.6rem; padding: 2px 6px; }
       .wt-actions { margin-left: 0; width: 100%; }
       .wt-actions .wt-btn { flex: 1; text-align: center; }
-      .wt-seg { width: 100%; justify-content: space-between; }
+      .wt-seg { width: 100%; }
     }
     /* 체중 기록 입력·설정 시트 */
     .wt-modal { position: fixed; inset: 0; z-index: 240; display: flex; align-items: flex-end; justify-content: center; background: rgba(15, 23, 42, 0.52); }
@@ -1196,9 +1196,9 @@ const PAYLOAD = {
   "v": 1,
   "kdf": "PBKDF2-SHA256",
   "iter": 300000,
-  "salt": "WQ7WuJfS0NsvYVL83On2Dw==",
-  "iv": "T4GIpA2aeddoenVY",
-  "ct": "jMZbQLdvlSnXpxeC3HjA0MQ46DxY+tGkgjaH0Wbb2d7OxoYOpWgDaJzibLOs8nKzNLgcbJOI2C6UysiygyBttWraRcFekQBbY7+GLEUwhFWnM4q3HOeJU1/QVNbGG6PmulihcDa3RA42H0ErvdDFBGZ9zCe7twzv7Sjds90zitV2ueUXQBtMAoEqwTZnDVxSmpkbMIFzSfeAaYoDDHexxoa7PxKx+IgdueNDmWF2KaYoR7CkG7ORHqcxWNesP9S3k37HWZIZOsGc8sxQY1vU3wkKFSxFeTmw5eMQJeaS225qGJbkO00WxQP0YpWVcCqzDtmCG5771EnZlo31oeBj+qaM10qSEGg/GOjB06CYIOMlG90t1A0YFHktV9Nmk9R3Mh/pm7JF7PawDJOa2PKB4lU2JPVVX6HmUJScRvIEae5uWxbkeQFfIVh2NCBjFkHLBvJYdjtuPP1mAC49BQecKVWiKHOHQL07NftdzSHnxDgeEaVoweoTOrRaNeYCkWWouoYCHKP/wsGYDYIn8CaRnPfVUOqKy5NYvwU202PwhZvZXkDJimXN9BxZx8PUGpy8loVmaAYmepbfcP1yASFUPmjE0X78gXeAZMi7TjO+oyZvDQfH9OjX3D47ZCapTjTgcm8pFtz3bONxD/fMzn0YRprD/oq3"
+  "salt": "8FTQY+7ujoagUO44qbkrWA==",
+  "iv": "R150ik1B5kDkFwhX",
+  "ct": "UnblHdaNg1OJDyiVq43dZr9iOuXNz5vLKqr5XPmaHmNkYV+K9rymCoZXvdfGaRR2FMwFtbWJ+7brmPHh33Syr2NwBl1QC2fiGOjClexSO6FPSdy4gWsOiPOwkUKd8Y1VG71uhssrRcz+RFLklIagGk6h3KqHd/A0PgSZqRkMDU8ZeEIjGzOy7u36hGRNJmAJw6X5EfR52BYQ/my1GCHglCjX3hL8N70bt7oGY/pl6edS2xU0xuU9kQ7p8M713Cjmdj7PCzHsYY/Juj2eVFHE+0Gtc+/WX70+QqWMBKpRqYbGwEAUOyy2hZRD/5tjVQpVGuRHiI0QctBIJv3X42o9o1w3HIDF7gMRn8jCib0GVK88qmkpVZb0bY447x6RiUBJlad0JEeC0vMGxD8xMMUFjF2fgaiPk0wpwv4gct2LRAm5e3/aEiXMytiHkuZt2tGl5b1SkMO/dT0O1l27GDYwISrcvuB7FJuer693bD1TqPNB9JioFSTeu91ypl4naCsF1K/ocynR87tnxsu60cgbpnWv4jAAXv3vYPjaUB70cdlTtWg3DrthS1u9A98zvBknjs4lwqaEIc16D3U6X48+gB//TJlGYNAVUW/V59HtKiyf1MbAwa9ANRFKWWmCW4/kUMHMdjvOZm3OxTt72fyjwLj/iEQN"
 };
 
   </script>
@@ -2967,7 +2967,8 @@ const PAYLOAD = {
           s.push('<rect x="' + (px - 22).toFixed(1) + '" y="' + (PT - 8) + '" width="44" height="' + (ih + 16) + '" fill="transparent"/>');
           s.push('<circle class="wt-dot' + (on ? " on" : "") + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (on ? 5.6 : 4.4) + '"/>');
           s.push("</g>");
-          s.push('<text class="wt-vtext" x="' + px.toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle">' + g.w.toFixed(1) + "</text>");
+          var lx = Math.max(PL + 16, Math.min(W - PR - 16, px));
+          s.push('<text class="wt-vtext" x="' + lx.toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle">' + g.w.toFixed(1) + "</text>");
           s.push('<text class="wt-xtext" x="' + px.toFixed(1) + '" y="' + (PT + ih + 17) + '" text-anchor="middle">' + esc(xLabel(g, st.mode)) + "</text>");
         }
 
@@ -3281,7 +3282,6 @@ const PAYLOAD = {
     })();
   </script>
   <script>
-    /* 검증용: 임시 비밀번호로 자동 해제 (데모 데이터만 들어 있음) */
     (function () {
       var pw = document.getElementById('pw');
       var form = document.getElementById('unlock-form');
