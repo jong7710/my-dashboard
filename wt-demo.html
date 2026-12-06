@@ -1196,9 +1196,9 @@ const PAYLOAD = {
   "v": 1,
   "kdf": "PBKDF2-SHA256",
   "iter": 300000,
-  "salt": "8FTQY+7ujoagUO44qbkrWA==",
-  "iv": "R150ik1B5kDkFwhX",
-  "ct": "UnblHdaNg1OJDyiVq43dZr9iOuXNz5vLKqr5XPmaHmNkYV+K9rymCoZXvdfGaRR2FMwFtbWJ+7brmPHh33Syr2NwBl1QC2fiGOjClexSO6FPSdy4gWsOiPOwkUKd8Y1VG71uhssrRcz+RFLklIagGk6h3KqHd/A0PgSZqRkMDU8ZeEIjGzOy7u36hGRNJmAJw6X5EfR52BYQ/my1GCHglCjX3hL8N70bt7oGY/pl6edS2xU0xuU9kQ7p8M713Cjmdj7PCzHsYY/Juj2eVFHE+0Gtc+/WX70+QqWMBKpRqYbGwEAUOyy2hZRD/5tjVQpVGuRHiI0QctBIJv3X42o9o1w3HIDF7gMRn8jCib0GVK88qmkpVZb0bY447x6RiUBJlad0JEeC0vMGxD8xMMUFjF2fgaiPk0wpwv4gct2LRAm5e3/aEiXMytiHkuZt2tGl5b1SkMO/dT0O1l27GDYwISrcvuB7FJuer693bD1TqPNB9JioFSTeu91ypl4naCsF1K/ocynR87tnxsu60cgbpnWv4jAAXv3vYPjaUB70cdlTtWg3DrthS1u9A98zvBknjs4lwqaEIc16D3U6X48+gB//TJlGYNAVUW/V59HtKiyf1MbAwa9ANRFKWWmCW4/kUMHMdjvOZm3OxTt72fyjwLj/iEQN"
+  "salt": "TvCeebkf252ioMC3VTPQJQ==",
+  "iv": "tfsEZwWOI8vOgM2S",
+  "ct": "oakmleYJW5f1RBZfvZTSgpel4Y/XbjLKlSGxyjmTQ/TEJvqO9eAkz/obzj3KcUGPtsGU7sZCJs9ctQxF/PxUgh2u9aP7WHRC2fWvWf00WxhJpxHxgUcTV2HIfYBTKtHcC7tHr6kfR/AuaFW7izyWZ2+rLJLlXacsYDys05tpBo4Sc/Ff/fam8rvnjjiBGTmpuTtPKtTKA2LeW1Q6Plj78dXLi4y1f8czGOGQuojBQlntxr37NgHcOsC2K3osQ/as4xmrBZ8aw1qEY9zuIPsu4TDC4Ye0mrNDlZUiFLUK6ep6RRP673PgbmrFFzYCLyUrXHhFv5YX8V87+4mHBCwHyQ2xHgy4gwo3VszRp0xMHsh2Hi9d8nntjPbXVB3sMowJ8eYqc/GSOm2cUEOzq7tWzqp/39Ycjgpp9jK/73h2a9Rw1Yr5CVFFYKsTSKf9WoaieUdvK9LPzojBy98M9LZ24yC0VSvzTzccOxG96VnUYpzoNY4yjOvLsbH7kxnqKc83TXIsx/iJBQZ877OTtSH22lKA7UscA8aTF/DaURhYTi3f2qagONNnQsZf/EQmBR1JloTR9ejADtmXjo5QzFWvPPBKo9FdjIbxjjg4tzUI0R8YIwkJaqSqWTgBgtf08tm8LYHuCrRlpWo9fB0BP/fOetbVahgG"
 };
 
   </script>
@@ -3270,6 +3270,17 @@ const PAYLOAD = {
           mo.observe(PANEL, { attributes: true, attributeFilter: ["class"] });
           var app = document.getElementById("app");
           if (app) mo.observe(app, { attributes: true, attributeFilter: ["class"] });
+        }
+        if (window.ResizeObserver) {
+          var lastW = -1;
+          var ro = new ResizeObserver(function (entries) {
+            var w = entries && entries[0] ? entries[0].contentRect.width : ROOT.clientWidth;
+            if (Math.abs(w - lastW) < 1) return;
+            lastW = w;
+            clearTimeout(st.moTimer);
+            st.moTimer = setTimeout(render, 60);
+          });
+          ro.observe(ROOT);
         }
         window.addEventListener("resize", function () {
           clearTimeout(st.moTimer);
