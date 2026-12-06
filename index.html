@@ -966,11 +966,12 @@
     .lock-card.shake { animation: shake 0.3s ease-in-out; }
     /* ── ⚖️ 체중 관리 ─────────────────────────── */
     .wt-root { min-width: 0; }
-    .wt-subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); margin-bottom: 12px; }
+    .wt-subtabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); margin-bottom: 12px; }
     .wt-subtabs button { min-width: 0; border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.85rem; font-weight: 800; padding: 10px 6px; border-radius: 10px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wt-subtabs button:hover { color: var(--text); }
     .wt-subtabs button.active[data-sub="body"] { background: var(--orange-soft); color: var(--orange); box-shadow: inset 0 0 0 1.5px var(--orange); }
     .wt-subtabs button.active[data-sub="inj"] { background: var(--purple-soft); color: var(--purple); box-shadow: inset 0 0 0 1.5px var(--purple); }
+    .wt-subtabs button.active[data-sub="inbody"] { background: var(--green-soft); color: var(--green); box-shadow: inset 0 0 0 1.5px var(--green); }
     .wt-sub-title { font-size: 0.95rem; font-weight: 800; }
     .wt-sub-title span { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-left: 4px; }
     .wt-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -982,6 +983,7 @@
     .wt-btn:hover { border-color: var(--orange); }
     .wt-btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
     .wt-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .wt-cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wt-card { min-width: 0; border: 1px solid var(--border); border-radius: 13px; background: var(--bg); padding: 9px 10px 8px; }
     .wt-card.sel { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
     .wt-k { font-size: 0.72rem; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1053,10 +1055,42 @@
     .wt-row-act { display: flex; gap: 4px; flex: 0 0 auto; }
     .wt-mini { border: 1px solid var(--border); background: var(--card); color: var(--muted); font-family: inherit; font-size: 0.7rem; font-weight: 700; padding: 4px 7px; border-radius: 7px; cursor: pointer; }
     .wt-mini.del { color: var(--rose); border-color: var(--rose); }
+    /* 🧬 인바디 — 요약 카드 · 지표 전환 그래프 · 측정 기록 */
+    .ib-block { margin-top: 14px; min-width: 0; }
+    .ib-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 8px; }
+    .ib-when { font-size: 0.82rem; font-weight: 700; }
+    .ib-when b { font-weight: 800; }
+    .ib-when span { font-size: 0.71rem; color: var(--muted); font-weight: 600; margin-left: 4px; }
+    .ib-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .ib-cell { min-width: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: 7px 9px; }
+    .ib-k { font-size: 0.7rem; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ib-v { font-size: 1.06rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; margin-top: 1px; }
+    .ib-v small { font-size: 0.64rem; font-weight: 700; color: var(--muted); margin-left: 1px; }
+    .ib-d { display: inline-block; margin-top: 3px; padding: 1px 5px; border-radius: 999px; font-size: 0.63rem; font-weight: 800; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .ib-good { background: var(--green-soft); color: var(--green); }
+    .ib-bad { background: var(--rose-soft); color: var(--rose); }
+    .ib-flat { background: transparent; color: var(--muted); border: 1px dashed var(--border); }
+    .ib-chips { margin-top: 8px; }
+    .ib-chip { display: inline-block; border: 1px solid var(--border); background: var(--bg); border-radius: 999px; padding: 4px 9px; font-size: 0.71rem; font-weight: 700; color: var(--muted); }
+    .ib-chip b { color: var(--text); font-weight: 800; }
+    .ib-metrics { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 4px; }
+    .ib-metrics button { border: 1px solid var(--border); background: var(--card); color: var(--muted); font-family: inherit; font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .ib-metrics button:hover { color: var(--text); border-color: var(--green); }
+    .ib-metrics button.active { background: var(--green); border-color: var(--green); color: #fff; }
+    .ib-line { fill: none; stroke: var(--green); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+    .ib-area { fill: var(--green-soft); stroke: none; }
+    .ib-dot { fill: var(--card); stroke: var(--green); stroke-width: 2.2; }
+    .ib-dot.on { fill: var(--green); stroke: var(--card); stroke-width: 2.8; }
+    .ib-selline { stroke: var(--green); }
+    .ib-clear { border: 0; background: transparent; color: var(--green); font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; text-decoration: underline; padding: 0; white-space: nowrap; }
+    .ib-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
     @media (max-width: 420px) {
       .wt-v { font-size: 1.12rem; }
       .wt-card { padding: 8px 8px 7px; }
       .wt-b { font-size: 0.6rem; padding: 2px 6px; }
+      .ib-v { font-size: 1rem; }
+      .ib-grid { gap: 5px; }
+      .ib-cell { padding: 6px 7px; }
       .wt-actions { margin-left: 0; width: 100%; }
       .wt-actions .wt-btn { flex: 1; text-align: center; }
       .wt-seg { width: 100%; }
@@ -1221,9 +1255,9 @@ const PAYLOAD = {
   "v": 1,
   "kdf": "PBKDF2-SHA256",
   "iter": 300000,
-  "salt": "jUm8CWMqXDBlcwKv/lkbLA==",
-  "iv": "SU3QLfrkerh4cqA2",
-  "ct": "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"
+  "salt": "6m9x55f9msk3b64Wj3lkOA==",
+  "iv": "vdXu6cr2mvgHLrwH",
+  "ct": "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"
 };
 
   </script>
@@ -2515,6 +2549,7 @@ const PAYLOAD = {
         state.data = d;
         window.WT_BASE = (d.weight && d.weight.records) || [];
         window.MJ_BASE = (d.weight && d.weight.injections) || [];
+        window.IB_BASE = (d.weight && d.weight.inbody) || [];
         document.getElementById("app-title").textContent = d.title || "";
         document.getElementById("today-text").textContent = d.baseDate || "";
         buildSummary(d);
@@ -2630,9 +2665,9 @@ const PAYLOAD = {
     })();
   </script>
   <script>
-    /* ⚖️ 체중 관리 — 저장 키는 모두 wt_* 이며, 사용자가 입력·수정·삭제할 때만 쓴다.
-       기본 기록은 페이지 데이터(window.WT_BASE)에 있고 로드할 때 localStorage 를 쓰지 않는다.
-       화면에는 기본 기록 + wt_rec_(사용자 기록·수정) − wt_del_(삭제) 을 합쳐 보여 준다. */
+    /* ⚖️ 체중 · 🧬 인바디 · 💉 마운자로 — 저장 키는 wt_* / ib_* / mj_* 이고, 사용자가 입력·수정·삭제할 때만 쓴다.
+       기본 기록은 페이지 데이터(window.WT_BASE · window.IB_BASE · window.MJ_BASE)에 있고
+       로드할 때 localStorage 를 쓰지 않는다. 화면에는 기본 기록 + 사용자 기록 − 삭제 표시를 합쳐 보여 준다. */
     (function () {
       "use strict";
 
@@ -2646,20 +2681,43 @@ const PAYLOAD = {
       var K_DEL = "wt_del_";
       var K_MJ = "mj_rec_";
       var K_MJDEL = "mj_del_";
+      var K_IB = "ib_rec_";
+      var K_IBDEL = "ib_del_";
+      var SUBS = ["body", "inbody", "inj"];
       var DEFAULT_H = 178;
       var WD = ["일", "월", "화", "수", "목", "금", "토"];
       var BASE_IDS = {};
       var MJ_IDS = {};
+      var IB_IDS = {};
 
-      var st = { sub: "body", mode: "each", sel: "", editId: "", injId: "", timer: 0, moTimer: 0 };
+      /* 인바디 지표 정의 — 요약 카드 순서와 같다. good = 좋아지는 방향 */
+      var IBF = [
+        { k: "w", label: "체중", unit: "kg", dec: 1, good: "down" },
+        { k: "smm", label: "골격근량", unit: "kg", dec: 1, good: "up" },
+        { k: "bfm", label: "체지방량", unit: "kg", dec: 1, good: "down" },
+        { k: "pbf", label: "체지방률", unit: "%", dec: 1, good: "down" },
+        { k: "bmi", label: "BMI", unit: "", dec: 1, good: "down" },
+        { k: "score", label: "인바디점수", unit: "점", dec: 0, good: "up" },
+        { k: "whr", label: "복부지방률", unit: "", dec: 2, good: "down" },
+        { k: "vfl", label: "내장지방", unit: "레벨", dec: 0, good: "down" },
+        { k: "bmr", label: "기초대사량", unit: "kcal", dec: 0, good: "up" },
+        { k: "tbw", label: "체수분", unit: "L", dec: 1, good: "up" },
+        { k: "protein", label: "단백질", unit: "kg", dec: 1, good: "up" },
+        { k: "mineral", label: "무기질", unit: "kg", dec: 2, good: "up" }
+      ];
+      var IBM_ORDER = ["pbf", "smm", "bfm", "w", "bmi", "vfl", "whr", "score", "bmr", "tbw", "protein", "mineral"];
+      var IBMAP = {};
+      (function () { for (var i = 0; i < IBF.length; i++) IBMAP[IBF[i].k] = IBF[i]; })();
 
-      /* 서브 탭(📊 체중 · 인바디 / 💉 마운자로) — 기기마다 다른 보기라 sessionStorage 에만 남기고,
+      var st = { sub: "body", mode: "each", sel: "", editId: "", injId: "", ibId: "", ibMetric: "pbf", ibSel: "", timer: 0, moTimer: 0 };
+
+      /* 서브 탭(⚖️ 체중 / 🧬 인바디 / 💉 마운자로) — 기기마다 다른 보기라 sessionStorage 에만 남기고,
          로드할 때 localStorage 에는 아무것도 쓰지 않는다. */
       var K_SUB = "wt_sub";
       (function () {
         try {
           var v = sessionStorage.getItem(K_SUB);
-          if (v === "body" || v === "inj") st.sub = v;
+          if (SUBS.indexOf(v) >= 0) st.sub = v;
         } catch (e) {}
       })();
 
@@ -2790,6 +2848,100 @@ const PAYLOAD = {
       }
 
       function allRecs() { return loadRecs(); }
+
+      /* 🧬 인바디 측정 기록 — 기본 기록은 window.IB_BASE, 저장 키는 ib_rec_ / 삭제 표시 ib_del_ */
+      function ibNum(v, lo, hi, dec) {
+        var n = num(v);
+        if (!isFinite(n) || n < lo || n > hi) return null;
+        var p = Math.pow(10, dec);
+        return Math.round(n * p) / p;
+      }
+      function normIb(obj) {
+        if (!obj || typeof obj.d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(obj.d)) return null;
+        var t = String(obj.t || "");
+        if (!/^\d{2}:\d{2}$/.test(t)) t = "";
+        return {
+          d: obj.d, t: t, m: String(obj.m || "").slice(0, 120), ts: num(obj.ts) || 0,
+          w: ibNum(obj.w, 20, 400, 2),
+          smm: ibNum(obj.smm, 0, 120, 1),
+          bfm: ibNum(obj.bfm, 0, 250, 1),
+          pbf: ibNum(obj.pbf, 0, 80, 1),
+          bmi: ibNum(obj.bmi, 0, 80, 1),
+          whr: ibNum(obj.whr, 0, 3, 2),
+          vfl: ibNum(obj.vfl, 0, 60, 0),
+          tbw: ibNum(obj.tbw, 0, 200, 1),
+          protein: ibNum(obj.protein, 0, 100, 1),
+          mineral: ibNum(obj.mineral, 0, 30, 2),
+          score: ibNum(obj.score, 0, 200, 0),
+          bmr: ibNum(obj.bmr, 0, 6000, 0)
+        };
+      }
+      function byIb(a, b) {
+        if (a.d !== b.d) return a.d < b.d ? -1 : 1;
+        if (a.t !== b.t) return a.t < b.t ? -1 : 1;
+        return a.ts - b.ts;
+      }
+      function ibList() {
+        var map = {}, dels = {}, keys = [], out = [], src = window.IB_BASE, i, j, rec;
+        IB_IDS = {};
+        if (src && src.length) {
+          for (i = 0; i < src.length; i++) {
+            rec = normIb(src[i]);
+            if (!rec) continue;
+            rec.id = String(src[i].id || ("i" + rec.d.replace(/-/g, "")));
+            map[rec.id] = rec;
+            IB_IDS[rec.id] = true;
+          }
+        }
+        try {
+          for (i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i) || "";
+            if (k.indexOf(K_IB) === 0) keys.push(k);
+            else if (k.indexOf(K_IBDEL) === 0) dels[k.slice(K_IBDEL.length)] = true;
+          }
+          for (j = 0; j < keys.length; j++) {
+            var obj = null;
+            try { obj = JSON.parse(localStorage.getItem(keys[j])); } catch (e) { obj = null; }
+            var r2 = normIb(obj);
+            if (!r2) continue;
+            r2.id = keys[j].slice(K_IB.length);
+            map[r2.id] = r2;
+          }
+        } catch (e) {}
+        for (var id in map) {
+          if (!map.hasOwnProperty(id) || dels[id]) continue;
+          out.push(map[id]);
+        }
+        out.sort(byIb);
+        return out;
+      }
+      function findIb(id) {
+        var list = ibList();
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+        return null;
+      }
+      /* 측정값이 없으면 BMI 는 키로 계산해 대신 보여 준다 */
+      function ibVal(r, k) {
+        if (!r) return null;
+        if (k === "bmi") return r.bmi !== null ? r.bmi : (r.w !== null ? r1(bmiOf(r.w, heightCm())) : null);
+        var v = r[k];
+        return (v === null || v === undefined || !isFinite(v)) ? null : v;
+      }
+      function ibFmt(v, f) {
+        if (v === null || v === undefined || !isFinite(v)) return "—";
+        var d = f && isFinite(f.dec) ? f.dec : 1;
+        return d === 0 ? String(Math.round(v)) : v.toFixed(d);
+      }
+      function ibWhen(r) { return md(r.d) + " (" + wdOf(r.d) + ")" + (r.t ? " " + r.t : ""); }
+      function ibDelta(d, f) {
+        if (d === null || d === undefined || !isFinite(d)) return '<span class="ib-d ib-flat">—</span>';
+        var z = f.dec === 0 ? 0.04 : Math.pow(10, -f.dec) / 2;
+        if (Math.abs(d) < z) return '<span class="ib-d ib-flat">±0</span>';
+        var sign = d > 0 ? "▲ " : "▼ ";
+        var txt = sign + ibFmt(Math.abs(d), f);
+        var good = (d > 0 && f.good === "up") || (d < 0 && f.good === "down");
+        return '<span class="ib-d ' + (good ? "ib-good" : "ib-bad") + '">' + txt + "</span>";
+      }
 
       /* 💉 마운자로 주사 기록 — 기본 기록은 window.MJ_BASE, 저장 키는 mj_rec_ / 삭제 표시 mj_del_ */
       function normInj(obj) {
@@ -2959,11 +3111,11 @@ const PAYLOAD = {
       }
       function subBarHtml() {
         return '<div class="wt-subtabs" role="tablist" aria-label="체중 관리 보기">' +
-            subBtn("body", "📊 체중 · 인바디") + subBtn("inj", "💉 마운자로") +
+            subBtn("body", "⚖️ 체중") + subBtn("inbody", "🧬 인바디") + subBtn("inj", "💉 마운자로") +
           "</div>";
       }
       function setSub(sub) {
-        if (sub !== "body" && sub !== "inj") return;
+        if (SUBS.indexOf(sub) < 0) return;
         if (st.sub === sub) return;
         st.sub = sub;
         try { sessionStorage.setItem(K_SUB, sub); } catch (e) {}
@@ -2980,14 +3132,30 @@ const PAYLOAD = {
             '</div>' +
           '</div>' +
           '<div class="wt-selbar hidden" id="wt-selbar"></div>' +
-          '<div class="wt-cards" id="wt-cards"></div>' +
+          '<div class="wt-cards two" id="wt-cards"></div>' +
           '<div class="wt-chartwrap">' +
             '<div class="wt-cap" id="wt-cap"></div>' +
             '<div class="wt-scroll" id="wt-scroll"></div>' +
             '<div class="wt-detail" id="wt-detail"></div>' +
           '</div>' +
-          '<div class="wt-listhead"><h3>기록 <span id="wt-n"></span></h3><span>점을 누르면 그 날짜 값이 위 카드에 표시됩니다</span></div>' +
+          '<div class="wt-listhead"><h3>체중 기록 <span id="wt-n"></span></h3><span>점을 누르면 그 날짜 값이 위 카드에 표시됩니다</span></div>' +
           '<div class="wt-list" id="wt-list"></div>';
+      }
+      function shellInbody() {
+        return '<div class="wt-head">' +
+            '<h3 class="wt-sub-title">🧬 인바디 측정 <span id="ib-n"></span></h3>' +
+            '<div class="wt-actions"><button class="wt-btn primary" type="button" data-wt="add-ib">＋ 인바디 추가</button></div>' +
+          '</div>' +
+          '<div id="ib-sum"></div>' +
+          '<div class="ib-block">' +
+            '<div class="wt-listhead"><h3>변화 그래프</h3><span>지표 버튼으로 전환 · 점을 누르면 그 측정값이 강조됩니다</span></div>' +
+            '<div class="ib-metrics" id="ib-metrics"></div>' +
+            '<div class="wt-cap" id="ib-cap"></div>' +
+            '<div class="wt-scroll" id="ib-scroll"></div>' +
+            '<div class="wt-detail" id="ib-detail"></div>' +
+          '</div>' +
+          '<div class="wt-listhead"><h3>측정 기록 <span id="ib-list-n"></span></h3><span>수정·삭제는 이 기기에만 저장됩니다</span></div>' +
+          '<div class="wt-list" id="ib-list"></div>';
       }
       function shellInj() {
         return '<div class="wt-head">' +
@@ -2999,7 +3167,7 @@ const PAYLOAD = {
           '<div class="wt-list" id="wt-inj-list"></div>';
       }
 
-      /* ── 요약 카드 3개 ────────────────────────── */
+      /* ── 요약 카드 2개 (몸무게 · BMI) ───────────── */
       function renderCards(groups) {
         var box = document.getElementById("wt-cards");
         if (!box) return;
@@ -3025,7 +3193,6 @@ const PAYLOAD = {
         if (!cur) {
           box.innerHTML =
             cardHtml("몸무게", '— <small>kg</small>', { t: "기록 없음", c: "wt-none" }, "＋ 기록 추가로 시작", false) +
-            cardHtml("체지방률", '— <small>%</small>', { t: "미입력", c: "wt-none" }, "선택 입력", false) +
             cardHtml("BMI", '—', { t: "—", c: "wt-none" }, "키 " + h + "cm 기준", false);
           return;
         }
@@ -3049,12 +3216,8 @@ const PAYLOAD = {
           subW += " · 첫 기록";
         }
 
-        var fatBadge = fatCat(cur.f);
-        var subF = cur.f === null ? "선택 입력" : pointLabel(cur, st.mode) + (cur.n > 1 ? " 평균" : "");
-
         box.innerHTML =
           cardHtml("몸무게", wText(cur.w) + ' <small>kg</small>', badgeW, subW, !!st.sel) +
-          cardHtml("체지방률", (cur.f === null ? '—' : cur.f.toFixed(1)) + ' <small>%</small>', fatBadge, subF, !!st.sel) +
           cardHtml("BMI", b.toFixed(1), bmiCat(b), "키 " + (r1(h)) + "cm" + (goal ? " · 목표 " + r1(goal) + "kg" : "") + " 기준", !!st.sel);
       }
 
@@ -3226,7 +3389,7 @@ const PAYLOAD = {
         }
       }
 
-      /* ── 기록 목록 ───────────────────────────── */
+      /* ── 체중 기록 목록 ───────────────────────── */
       function renderList(recs) {
         var box = document.getElementById("wt-list");
         var nEl = document.getElementById("wt-n");
@@ -3253,6 +3416,237 @@ const PAYLOAD = {
               '<div class="wt-row-act">' +
                 '<button class="wt-mini" type="button" data-wt="edit" data-id="' + esc(r.id) + '">수정</button>' +
                 '<button class="wt-mini del" type="button" data-wt="del" data-id="' + esc(r.id) + '">삭제</button>' +
+              "</div>" +
+            "</div>";
+        }).join("");
+      }
+
+      /* ── 인바디 요약 (최신 측정 + 직전 대비) ────── */
+      function renderIbSummary(list) {
+        var box = document.getElementById("ib-sum");
+        var nEl = document.getElementById("ib-n");
+        if (!box) return;
+        if (nEl) nEl.textContent = list.length ? list.length + "회" : "";
+        if (!list.length) {
+          box.innerHTML = '<div class="wt-empty">인바디 측정 기록이 없습니다. <b>＋ 인바디 추가</b>로 첫 측정을 남겨 보세요.</div>';
+          return;
+        }
+        var last = list[list.length - 1];
+        var prev = list.length > 1 ? list[list.length - 2] : null;
+        var head = '<div class="ib-head"><div class="ib-when">최신 측정 <b>' + esc(md(last.d)) + " (" + esc(wdOf(last.d)) + ")" +
+            (last.t ? " " + esc(last.t) : "") + "</b>" +
+            (prev ? "<span>직전 " + esc(md(prev.d)) + (prev.t ? " " + esc(prev.t) : "") + " 대비</span>" : "<span>첫 측정</span>") +
+          "</div></div>";
+        var cells = "", i, f, v, pv, d;
+        for (i = 0; i < IBF.length; i++) {
+          f = IBF[i];
+          v = ibVal(last, f.k);
+          pv = prev ? ibVal(prev, f.k) : null;
+          d = (v !== null && pv !== null) ? v - pv : null;
+          cells += '<div class="ib-cell">' +
+              '<div class="ib-k">' + f.label + "</div>" +
+              '<div class="ib-v">' + ibFmt(v, f) + (v === null ? "" : "<small>" + esc(f.unit) + "</small>") + "</div>" +
+              ibDelta(d, f) +
+            "</div>";
+        }
+        var chips = "";
+        if (list.length > 1) {
+          var first = list[0], parts = [];
+          var wd = (ibVal(last, "w") !== null && ibVal(first, "w") !== null) ? r1(ibVal(last, "w") - ibVal(first, "w")) : null;
+          var pd2 = (ibVal(last, "pbf") !== null && ibVal(first, "pbf") !== null) ? r1(ibVal(last, "pbf") - ibVal(first, "pbf")) : null;
+          var sd = (ibVal(last, "smm") !== null && ibVal(first, "smm") !== null) ? r1(ibVal(last, "smm") - ibVal(first, "smm")) : null;
+          function signed(x, unit) { return (x > 0 ? "+" : "−") + Math.abs(x).toFixed(1) + unit; }
+          if (wd !== null) parts.push("체중 <b>" + signed(wd, "kg") + "</b>");
+          if (pd2 !== null) parts.push("체지방률 <b>" + signed(pd2, "%p") + "</b>");
+          if (sd !== null) parts.push("골격근 <b>" + signed(sd, "kg") + "</b>");
+          chips = '<div class="ib-chips"><span class="ib-chip">' + esc(md(first.d)) + " → " + esc(md(last.d)) + " · " + parts.join(" · ") + "</span></div>";
+        }
+        box.innerHTML = head + '<div class="ib-grid">' + cells + "</div>" + chips;
+      }
+
+      /* ── 인바디 변화 그래프 ───────────────────── */
+      function renderIbChart(list) {
+        var box = document.getElementById("ib-scroll");
+        var cap = document.getElementById("ib-cap");
+        var det = document.getElementById("ib-detail");
+        var mbox = document.getElementById("ib-metrics");
+        if (!box || !cap || !det) return;
+        if (mbox) {
+          mbox.innerHTML = IBM_ORDER.map(function (k) {
+            var f = IBMAP[k];
+            return '<button type="button" data-wt="ib-metric" data-metric="' + k + '"' +
+              (st.ibMetric === k ? ' class="active"' : "") + ">" + f.label + "</button>";
+          }).join("");
+        }
+        var f = IBMAP[st.ibMetric] || IBF[0];
+        if (!list.length) {
+          box.innerHTML = '<div class="wt-empty">측정 기록이 없습니다.</div>';
+          cap.innerHTML = "";
+          det.classList.add("hidden");
+          det.innerHTML = "";
+          return;
+        }
+        var n = list.length, i, v;
+        var avail = box.clientWidth || PANEL.clientWidth || ROOT.clientWidth || 0;
+        if (avail < 160) avail = 320;
+        var minStep = 64;
+        var W = Math.max(Math.round(avail), Math.ceil(50 + (n - 1) * minStep + 36));
+        var H = avail < 430 ? 236 : 276;
+        var dup = false;
+        for (i = 1; i < n; i++) if (list[i].d === list[i - 1].d) dup = true;
+        var PL = 46, PR = 16, PT = 34, PB = dup ? 44 : 30;
+        var iw = W - PL - PR, ih = H - PT - PB;
+        var vals = [];
+        for (i = 0; i < n; i++) { v = ibVal(list[i], f.k); if (v !== null) vals.push(v); }
+        if (!vals.length) {
+          box.innerHTML = '<div class="wt-empty">이 지표에 입력된 값이 없습니다. <b>수정</b>으로 값을 채워 보세요.</div>';
+          cap.innerHTML = "";
+          det.classList.add("hidden");
+          det.innerHTML = "";
+          return;
+        }
+        var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+        if (mx - mn < 1e-9) {
+          var sp = Math.abs(mx) * 0.06 || 0.5;
+          mn -= sp; mx += sp;
+        } else {
+          var pd = (mx - mn) * 0.24;
+          mn -= pd; mx += pd;
+        }
+        if (f.dec === 0) {
+          mn = Math.floor(mn); mx = Math.ceil(mx);
+          if (mx - mn < 2) mx = mn + 2;
+        }
+
+        function xAt(k) { return n === 1 ? PL + iw / 2 : PL + (iw * k) / (n - 1); }
+        function yAt(q) { return PT + ih - ((q - mn) / (mx - mn || 1)) * ih; }
+        function tick(q) { return f.dec === 0 ? String(Math.round(q)) : q.toFixed(f.dec === 2 ? 2 : 1); }
+
+        var selIdx = -1;
+        for (i = 0; i < n; i++) if (list[i].id === st.ibSel) selIdx = i;
+
+        var s = [];
+        s.push('<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="인바디 ' + esc(f.label) + ' 변화 그래프">');
+        for (i = 0; i <= 3; i++) {
+          var gv = mn + ((mx - mn) * i) / 3;
+          var gy = yAt(gv);
+          s.push('<line class="wt-grid" x1="' + PL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + gy.toFixed(1) + '"/>');
+          s.push('<text class="wt-ytext" x="' + (PL - 5) + '" y="' + (gy + 3.4).toFixed(1) + '" text-anchor="end">' + esc(tick(gv)) + "</text>");
+        }
+        s.push('<line class="wt-grid" x1="' + PL + '" y1="' + (PT + ih) + '" x2="' + (W - PR) + '" y2="' + (PT + ih) + '"/>');
+
+        var path = "", started = false;
+        for (i = 0; i < n; i++) {
+          v = ibVal(list[i], f.k);
+          if (v === null) continue;
+          path += (started ? "L" : "M") + xAt(i).toFixed(1) + "," + yAt(v).toFixed(1);
+          started = true;
+        }
+        if (started) {
+          /* 면은 첫 점과 마지막 점 사이만 채운다 */
+          var firstI = -1, lastI = -1;
+          for (i = 0; i < n; i++) { if (ibVal(list[i], f.k) !== null) { if (firstI < 0) firstI = i; lastI = i; } }
+          if (firstI >= 0 && lastI > firstI) {
+            s.push('<path class="ib-area" d="' + path + "L" + xAt(lastI).toFixed(1) + "," + (PT + ih) + "L" + xAt(firstI).toFixed(1) + "," + (PT + ih) + 'Z"/>');
+          }
+          s.push('<path class="ib-line" d="' + path + '"/>');
+        }
+
+        if (selIdx >= 0) {
+          var sx = xAt(selIdx);
+          s.push('<line class="wt-sel ib-selline" x1="' + sx.toFixed(1) + '" y1="' + (PT - 8) + '" x2="' + sx.toFixed(1) + '" y2="' + (PT + ih) + '"/>');
+        }
+
+        for (i = 0; i < n; i++) {
+          v = ibVal(list[i], f.k);
+          if (v === null) continue;
+          var px = xAt(i), py = yAt(v), on = i === selIdx;
+          s.push('<g class="wt-pt" data-wt="ib-pt" data-id="' + esc(list[i].id) + '">');
+          s.push('<rect x="' + (px - 26).toFixed(1) + '" y="' + (PT - 8) + '" width="52" height="' + (ih + 16) + '" fill="transparent"/>');
+          s.push('<circle class="ib-dot' + (on ? " on" : "") + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (on ? 5.6 : 4.4) + '"/>');
+          s.push("</g>");
+          var vy = py - 11;
+          if (vy < PT + 2) vy = py + 18;
+          var lx = Math.max(PL + 14, Math.min(W - PR - 14, px));
+          s.push('<text class="wt-vtext" x="' + lx.toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle">' + esc(ibFmt(v, f)) + "</text>");
+          s.push('<text class="wt-xtext" x="' + px.toFixed(1) + '" y="' + (PT + ih + 17) + '" text-anchor="middle">' + esc(md(list[i].d)) + "</text>");
+          if (dup && list[i].t) {
+            s.push('<text class="wt-xtext ib-xtime" x="' + px.toFixed(1) + '" y="' + (PT + ih + 28) + '" text-anchor="middle">' + esc(list[i].t) + "</text>");
+          }
+        }
+
+        if (selIdx >= 0) {
+          var r = list[selIdx];
+          var lab = ibWhen(r) + " · " + ibFmt(ibVal(r, f.k), f) + (f.unit ? f.unit : "");
+          var tw = Math.min(W - 8, lab.length * 7 + 20);
+          var cx0 = xAt(selIdx);
+          var rx = Math.max(4, Math.min(W - tw - 4, cx0 - tw / 2));
+          s.push('<rect class="wt-pill" x="' + rx.toFixed(1) + '" y="5" width="' + tw.toFixed(1) + '" height="20" rx="10"/>');
+          s.push('<text class="wt-pilltext" x="' + (rx + tw / 2).toFixed(1) + '" y="19" text-anchor="middle">' + esc(lab) + '</text>');
+        }
+        s.push("</svg>");
+        box.innerHTML = s.join("");
+
+        /* 캡션 */
+        var scrollable = box.scrollWidth - box.clientWidth > 8;
+        cap.innerHTML = "<b>" + esc(md(list[0].d) + " ~ " + md(list[n - 1].d)) + "</b><span>" + esc(f.label) + " " + n + "회" +
+          (scrollable ? " · 좌우로 넘겨 보기" : "") + "</span>";
+
+        /* 상세 */
+        det.classList.remove("hidden");
+        if (selIdx >= 0) {
+          var rr = list[selIdx], lines = [];
+          for (i = 0; i < IBF.length; i++) {
+            var g = IBF[i], gv2 = ibVal(rr, g.k);
+            if (gv2 === null) continue;
+            lines.push(g.label + " <b>" + esc(ibFmt(gv2, g)) + (g.unit ? esc(g.unit) : "") + "</b>");
+          }
+          det.innerHTML = "<b>" + esc(ibWhen(rr)) + "</b> · " + lines.join(" · ") +
+            (rr.m ? '<div class="wt-dmemo">📝 ' + esc(rr.m) + "</div>" : "") +
+            ' <button type="button" class="ib-clear" data-wt="ib-clear">최신으로</button>';
+        } else {
+          var lastR = list[n - 1];
+          det.innerHTML = '<span class="wt-row-meta">최근 ' + esc(ibWhen(lastR)) + " 측정 · 점을 누르면 그 시점 수치가 강조됩니다.</span>";
+        }
+
+        var maxScroll = box.scrollWidth - box.clientWidth;
+        if (maxScroll > 0) {
+          var target = selIdx >= 0 ? xAt(selIdx) - box.clientWidth / 2 : maxScroll;
+          box.scrollLeft = Math.max(0, Math.min(maxScroll, target));
+        }
+      }
+
+      /* ── 인바디 측정 기록 목록 ────────────────── */
+      function renderIbList(list) {
+        var box = document.getElementById("ib-list");
+        var nEl = document.getElementById("ib-list-n");
+        if (!box) return;
+        if (nEl) nEl.textContent = list.length + "건";
+        if (!list.length) {
+          box.innerHTML = '<div class="wt-empty">측정 기록이 없습니다. <b>＋ 인바디 추가</b>를 눌러 주세요.</div>';
+          return;
+        }
+        var rows = list.slice().reverse();
+        box.innerHTML = rows.map(function (r) {
+          var on = st.ibSel === r.id;
+          var bits = [];
+          if (r.smm !== null) bits.push("골격근 " + r.smm.toFixed(1) + "kg");
+          if (r.bfm !== null) bits.push("체지방 " + r.bfm.toFixed(1) + "kg");
+          if (r.pbf !== null) bits.push(r.pbf.toFixed(1) + "%");
+          if (r.score !== null) bits.push("점수 " + Math.round(r.score));
+          return '<div class="wt-row' + (on ? " on" : "") + '">' +
+              '<div class="wt-row-main">' +
+                '<div class="wt-row-top">' +
+                  '<span class="wt-row-d">' + esc(md(r.d)) + " (" + esc(wdOf(r.d)) + ")" + (r.t ? " " + esc(r.t) : "") + "</span>" +
+                  '<span class="wt-row-w">' + (r.w === null ? "—" : wText(r.w)) + "<small>kg</small></span>" +
+                  '<span class="wt-row-meta">BMI ' + ibFmt(ibVal(r, "bmi"), IBMAP.bmi) + "</span>" +
+                "</div>" +
+                (bits.length ? '<div class="wt-row-meta">' + esc(bits.join(" · ")) + "</div>" : "") +
+                (r.m ? '<div class="wt-row-memo">' + esc(r.m) + "</div>" : "") +
+              "</div>" +
+              '<div class="wt-row-act">' +
+                '<button class="wt-mini" type="button" data-wt="edit-ib" data-id="' + esc(r.id) + '">수정</button>' +
+                '<button class="wt-mini del" type="button" data-wt="del-ib" data-id="' + esc(r.id) + '">삭제</button>' +
               "</div>" +
             "</div>";
         }).join("");
@@ -3298,12 +3692,12 @@ const PAYLOAD = {
         }).join("");
       }
 
-      function updateBadge(recs) {
+      function updateBadge(recs, ibs) {
         var b = document.getElementById("weight-badge");
         if (!b) return;
-        if (!recs.length) { b.textContent = "기록 없음"; return; }
-        var last = recs[recs.length - 1];
-        b.textContent = recs.length + "건 · 최근 " + wText(last.w) + "kg";
+        var ibN = ibs ? ibs.length : 0;
+        var mjN = injList().length;
+        b.textContent = "체중 " + recs.length + " · 인바디 " + ibN + " · 주사 " + mjN;
       }
 
       function render() {
@@ -3315,16 +3709,25 @@ const PAYLOAD = {
           for (var i = 0; i < groups.length; i++) if (groups[i].key === st.sel) { found = true; break; }
           if (!found) st.sel = "";
         }
-        var inj = st.sub === "inj";
-        ROOT.innerHTML = subBarHtml() + (inj ? shellInj() : shellBody());
-        if (inj) {
+        var ibs = ibList();
+        if (st.ibSel) {
+          var okI = false;
+          for (var j = 0; j < ibs.length; j++) if (ibs[j].id === st.ibSel) { okI = true; break; }
+          if (!okI) st.ibSel = "";
+        }
+        ROOT.innerHTML = subBarHtml() + (st.sub === "inj" ? shellInj() : st.sub === "inbody" ? shellInbody() : shellBody());
+        if (st.sub === "inj") {
           renderInj();
+        } else if (st.sub === "inbody") {
+          renderIbSummary(ibs);
+          renderIbChart(ibs);
+          renderIbList(ibs);
         } else {
           renderCards(groups);
           renderChart(groups);
           renderList(recs);
         }
-        updateBadge(recs);
+        updateBadge(recs, ibs);
       }
 
       /* ── 입력·설정 시트 ───────────────────────── */
@@ -3347,7 +3750,7 @@ const PAYLOAD = {
           var tag = (e.target && e.target.tagName) || "";
           if (tag === "INPUT") {
             e.preventDefault();
-            var btn = modal.querySelector('[data-wt="save-rec"], [data-wt="save-set"], [data-wt="save-inj"]');
+            var btn = modal.querySelector('[data-wt="save-rec"], [data-wt="save-set"], [data-wt="save-inj"], [data-wt="save-ib"]');
             if (btn) btn.click();
           }
         });
@@ -3357,7 +3760,7 @@ const PAYLOAD = {
       function openModal() {
         ensureModal();
         modal.classList.remove("hidden");
-        var f = modal.querySelector("#wt-f-w, #wt-s-h") || modal.querySelector("input");
+        var f = modal.querySelector("#wt-f-w, #wt-s-h, #ib-w") || modal.querySelector("input");
         if (f) setTimeout(function () { try { f.focus(); } catch (e) {} }, 60);
       }
 
@@ -3379,12 +3782,8 @@ const PAYLOAD = {
         document.getElementById("wt-modal-body").innerHTML =
           '<div class="wt-field"><label for="wt-f-date">날짜</label>' +
             '<input id="wt-f-date" type="date" value="' + esc(rec ? rec.d : todayStr()) + '" max="' + todayStr() + '"></div>' +
-          '<div class="wt-2col">' +
-            '<div class="wt-field"><label for="wt-f-w">몸무게 (kg)</label>' +
-              '<input id="wt-f-w" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="96.0" value="' + (rec ? rec.w : "") + '"></div>' +
-            '<div class="wt-field"><label for="wt-f-f">체지방률 (%) <i>선택</i></label>' +
-              '<input id="wt-f-f" type="number" inputmode="decimal" step="0.1" min="1" max="75" placeholder="예: 33.7" value="' + (rec && rec.f !== null ? rec.f : "") + '"></div>' +
-          "</div>" +
+          '<div class="wt-field"><label for="wt-f-w">몸무게 (kg)</label>' +
+            '<input id="wt-f-w" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="96.0" value="' + (rec ? rec.w : "") + '"></div>' +
           '<div class="wt-field"><label for="wt-f-m">메모 <i>선택</i></label>' +
             '<input id="wt-f-m" type="text" maxlength="120" placeholder="예: 아침 공복" value="' + esc(rec ? rec.m : "") + '"></div>' +
           '<p class="wt-err" id="wt-err"></p>' +
@@ -3416,21 +3815,18 @@ const PAYLOAD = {
       function saveRec() {
         var dEl = document.getElementById("wt-f-date");
         var wEl = document.getElementById("wt-f-w");
-        var fEl = document.getElementById("wt-f-f");
         var mEl = document.getElementById("wt-f-m");
         var err = document.getElementById("wt-err");
-        if (!dEl || !wEl || !fEl || !mEl || !err) return;
+        if (!dEl || !wEl || !mEl || !err) return;
         var d = String(dEl.value || "").trim();
         var w = num(wEl.value);
-        var fRaw = String(fEl.value || "").trim();
-        var f = fRaw === "" ? null : num(fRaw);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { err.textContent = "날짜를 골라 주세요."; return; }
         if (!isFinite(w) || w < 20 || w > 400) { err.textContent = "몸무게를 20~400kg 사이로 입력해 주세요."; try { wEl.focus(); } catch (e) {} return; }
-        if (f !== null && (!isFinite(f) || f < 1 || f > 75)) { err.textContent = "체지방률은 1~75% 사이이거나 비워 두세요."; try { fEl.focus(); } catch (e) {} return; }
         var m = String(mEl.value || "").trim().slice(0, 120);
         var id = st.editId || ("r" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36));
         var edit = !!st.editId;
-        put(K_REC + id, JSON.stringify({ d: d, w: r1(w), f: f === null ? null : r1(f), m: m, ts: Date.now() }));
+        var keep = edit ? findRec(st.editId) : null;
+        put(K_REC + id, JSON.stringify({ d: d, w: r1(w), f: keep && keep.f !== null ? keep.f : null, m: m, ts: Date.now() }));
         del(K_DEL + id);
         closeModal();
         st.sel = "";
@@ -3454,6 +3850,110 @@ const PAYLOAD = {
         closeModal();
         render();
         note("설정을 저장했습니다 (키 " + r1(h) + "cm" + (g === null ? "" : " · 목표 " + r1(g) + "kg") + ")");
+      }
+
+      /* 🧬 인바디 입력·수정 시트 */
+      var IB_FIELDS = [
+        ["w", "체중 (kg)", "0.1", "20", "400", 20, 400, 2, true],
+        ["smm", "골격근량 (kg)", "0.1", "0", "120", 0, 120, 1, false],
+        ["bfm", "체지방량 (kg)", "0.1", "0", "250", 0, 250, 1, false],
+        ["pbf", "체지방률 (%)", "0.1", "0", "80", 0, 80, 1, false],
+        ["bmi", "BMI", "0.1", "0", "80", 0, 80, 1, false],
+        ["score", "인바디점수", "1", "0", "200", 0, 200, 0, false],
+        ["bmr", "기초대사량 (kcal)", "1", "0", "6000", 0, 6000, 0, false],
+        ["tbw", "체수분 (L)", "0.1", "0", "200", 0, 200, 1, false],
+        ["protein", "단백질 (kg)", "0.1", "0", "100", 0, 100, 1, false],
+        ["mineral", "무기질 (kg)", "0.01", "0", "30", 0, 30, 2, false],
+        ["whr", "복부지방률", "0.01", "0", "3", 0, 3, 2, false],
+        ["vfl", "내장지방레벨", "1", "0", "60", 0, 60, 0, false]
+      ];
+
+      function openIbModal(id) {
+        var rec = id ? findIb(id) : null;
+        st.ibId = rec ? rec.id : "";
+        ensureModal();
+        var html = '<div class="wt-2col">' +
+            '<div class="wt-field"><label for="ib-d">측정일</label>' +
+              '<input id="ib-d" type="date" value="' + esc(rec ? rec.d : todayStr()) + '" max="' + todayStr() + '"></div>' +
+            '<div class="wt-field"><label for="ib-t">시각 <i>선택</i></label>' +
+              '<input id="ib-t" type="time" value="' + esc(rec ? rec.t : "") + '"></div>' +
+          "</div>" +
+          '<div class="ib-fgrid">';
+        for (var i = 0; i < IB_FIELDS.length; i++) {
+          var fd = IB_FIELDS[i], k = fd[0];
+          var v = rec ? rec[k] : null;
+          html += '<div class="wt-field"><label for="ib-' + k + '">' + fd[1] + (fd[8] ? "" : ' <i>선택</i>') + "</label>" +
+            '<input id="ib-' + k + '" type="number" inputmode="decimal" step="' + fd[2] + '" min="' + fd[3] + '" max="' + fd[4] +
+            '" value="' + (v === null || v === undefined ? "" : v) + '"></div>';
+        }
+        html += "</div>" +
+          '<div class="wt-field"><label for="ib-m">메모 <i>선택</i></label>' +
+            '<input id="ib-m" type="text" maxlength="120" placeholder="예: 인바디 측정 결과지" value="' + esc(rec ? rec.m : "") + '"></div>' +
+          '<p class="wt-err" id="wt-err"></p>' +
+          '<div class="wt-acts">' +
+            '<button class="wt-btn" type="button" data-wt="close">취소</button>' +
+            '<button class="wt-btn primary" type="button" data-wt="save-ib">저장</button>' +
+          "</div>";
+        document.getElementById("wt-modal-title").textContent = rec ? "🧬 인바디 기록 수정" : "🧬 인바디 기록 추가";
+        document.getElementById("wt-modal-body").innerHTML = html;
+        openModal();
+      }
+
+      function saveIb() {
+        var dEl = document.getElementById("ib-d");
+        var tEl = document.getElementById("ib-t");
+        var mEl = document.getElementById("ib-m");
+        var err = document.getElementById("wt-err");
+        if (!dEl || !err) return;
+        var d = String(dEl.value || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { err.textContent = "측정일을 골라 주세요."; return; }
+        var o = { d: d }, i, fd, el, raw, n;
+        for (i = 0; i < IB_FIELDS.length; i++) {
+          fd = IB_FIELDS[i];
+          el = document.getElementById("ib-" + fd[0]);
+          raw = el ? String(el.value || "").trim() : "";
+          if (raw === "") {
+            if (fd[8]) { err.textContent = "체중을 입력해 주세요."; try { el.focus(); } catch (e) {} return; }
+            o[fd[0]] = null;
+            continue;
+          }
+          n = ibNum(raw, fd[5], fd[6], fd[7]);
+          if (n === null) { err.textContent = fd[1] + " 값을 확인해 주세요."; try { el.focus(); } catch (e) {} return; }
+          o[fd[0]] = n;
+        }
+        var t = tEl ? String(tEl.value || "").trim() : "";
+        if (t && !/^\d{2}:\d{2}$/.test(t)) t = "";
+        o.t = t;
+        o.m = mEl ? String(mEl.value || "").trim().slice(0, 120) : "";
+        o.ts = Date.now();
+        var id = st.ibId || ("i" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36));
+        var edit = !!st.ibId;
+        put(K_IB + id, JSON.stringify(o));
+        del(K_IBDEL + id);
+        closeModal();
+        st.ibSel = "";
+        render();
+        note(edit ? "인바디 기록을 수정했습니다" : "인바디 기록을 추가했습니다");
+      }
+
+      function removeIb(id) {
+        var rec = findIb(id);
+        if (!rec) return;
+        var raw = get(K_IB + id);
+        var mark = get(K_IBDEL + id);
+        var base = !!IB_IDS[id];
+        del(K_IB + id);
+        if (base) put(K_IBDEL + id, "1");
+        if (st.ibSel === id) st.ibSel = "";
+        render();
+        note("인바디 기록을 삭제했습니다", function () {
+          if (raw !== null) put(K_IB + id, raw);
+          if (base) {
+            if (mark === null) del(K_IBDEL + id);
+            else put(K_IBDEL + id, mark);
+          }
+          render();
+        });
       }
 
       function openInjModal(id) {
@@ -3575,6 +4075,24 @@ const PAYLOAD = {
           openRecModal(b.getAttribute("data-id"));
         } else if (act === "del") {
           removeRec(b.getAttribute("data-id"));
+        } else if (act === "ib-metric") {
+          var mk = b.getAttribute("data-metric");
+          if (mk && mk !== st.ibMetric) { st.ibMetric = mk; st.ibSel = ""; render(); }
+        } else if (act === "ib-pt") {
+          var iid = b.getAttribute("data-id");
+          st.ibSel = st.ibSel === iid ? "" : iid;
+          render();
+        } else if (act === "ib-clear") {
+          st.ibSel = "";
+          render();
+        } else if (act === "add-ib") {
+          openIbModal("");
+        } else if (act === "edit-ib") {
+          openIbModal(b.getAttribute("data-id"));
+        } else if (act === "del-ib") {
+          removeIb(b.getAttribute("data-id"));
+        } else if (act === "save-ib") {
+          saveIb();
         } else if (act === "close") {
           closeModal();
         } else if (act === "save-rec") {
