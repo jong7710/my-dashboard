@@ -2094,13 +2094,14 @@ const PAYLOAD = null;
           '<div class="tv-hero">' +
             '<div>' +
               '<div class="tv-city">' + esc(t.city || t.title || "") + (t.country ? '<small>' + esc(t.country) + '</small>' : "") + '</div>' +
-              '<div class="tv-when">' + esc(tripParts(t.start).y) + '.' + esc(tripMD(t.start)) + ' (' + esc(tripWD(t.start)) + ') – ' + esc(tripMD(t.end)) + ' (' + esc(tripWD(t.end)) + ') · ' + esc(tripDaysLabel(t)) + '</div>' +
+              '<div class="tv-when">' + esc(tripParts(t.start).y) + '.' + esc(tripMD(t.start)) + ' (' + esc(tripWD(t.start)) + ') – ' + esc(tripMD(t.end)) + ' (' + esc(tripWD(t.end)) + ')</div>' +
               (t.status ? '<div class="tv-status">' + esc(t.status) + '</div>' : "") +
               (t.theme ? '<div class="tv-theme">🎯 ' + esc(t.theme) + '</div>' : "") +
             '</div>' +
             '<div class="tv-dday"><b>' + esc(dd.big) + '</b><span>' + esc(dd.small) + '</span></div>' +
           '</div>' +
-          ((t.party || t.purpose) ? '<div class="tv-tags">' +
+          ((t.party || t.purpose || tripDaysLabel(t)) ? '<div class="tv-tags">' +
+            (tripDaysLabel(t) ? '<span class="tv-tag">🗓 ' + esc(tripDaysLabel(t)) + '</span>' : '') +
             (t.party ? '<span class="tv-tag">👥 ' + esc(t.party) + '</span>' : '') +
             (t.purpose ? '<span class="tv-tag">🛍 ' + esc(t.purpose) + '</span>' : '') +
           '</div>' : '') +
