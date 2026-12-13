@@ -1249,16 +1249,17 @@
     /* ── ✈️ 여행 탭 (2026-12-14 추가) ── */
     .tv-trip { display: flex; flex-direction: column; gap: 12px; }
     .tv-trip + .tv-trip { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border); }
-    .tv-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; background: var(--accent-soft); }
+    .tv-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; background: var(--accent-soft); }
+    .tv-hero > div:first-child { min-width: 0; }
     .tv-city { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; }
-    .tv-city small { font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-left: 5px; }
+    .tv-city small { font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-left: 6px; }
     .tv-when { font-size: 0.82rem; font-weight: 700; margin-top: 3px; }
     .tv-status { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-top: 3px; }
     .tv-theme { font-size: 0.8rem; font-weight: 800; margin-top: 5px; }
     .tv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tv-tag { font-size: 0.73rem; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; }
     .tv-dday { flex: none; text-align: right; }
-    .tv-dday b { display: block; font-size: 1.45rem; font-weight: 900; line-height: 1.15; color: var(--accent); }
+    .tv-dday b { display: block; font-size: 1.4rem; font-weight: 900; line-height: 1.15; color: var(--accent); white-space: nowrap; }
     .tv-dday span { font-size: 0.68rem; font-weight: 800; color: var(--muted); }
     .tv-flights { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 520px) { .tv-flights { grid-template-columns: 1fr; } }
