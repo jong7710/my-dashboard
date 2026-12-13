@@ -1456,7 +1456,7 @@ const PAYLOAD = null;
     (function () {
       "use strict";
 
-      var STORAGE_KEY = "jc_dashboard_todos_v1";
+      var STORAGE_KEY = "jc_preview_todos_x";
       var THEME_KEY = "jc_dashboard_theme_v1";
       var PW_KEY = "jc_dashboard_remember_v1";
 
@@ -2017,7 +2017,7 @@ const PAYLOAD = null;
       function tripMD(dateStr) {
         var p = String(dateStr || "").split("-").map(Number);
         if (isNaN(p[1])) return String(dateStr || "");
-        return p[1] + "." + (p[2] < 10 ? "0" + p[2] : p[2]);
+        return (p[1] < 10 ? "0" + p[1] : p[1]) + "." + (p[2] < 10 ? "0" + p[2] : p[2]);
       }
       function tripWD(dateStr) {
         var p = tripParts(dateStr);
